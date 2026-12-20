@@ -1,0 +1,10 @@
+// 01-settings/_z-index.scss
+// Output-free elevation stack map.
+
+$z-layers: (
+  "base": 1,
+  "sticky": 20,
+  "bar": 40,
+  "sheet": 60,
+  "toast": 80
+) !default;

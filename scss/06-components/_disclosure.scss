@@ -1,0 +1,82 @@
+// 06-components/_disclosure.scss
+@use "../02-tools" as tools;
+
+.c-faq details {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.c-faq details:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.c-faq summary {
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.c-faq p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.c-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: tools.z("sheet");
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 14px;
+  overflow-y: auto;
+}
+
+.c-modal-backdrop[hidden] {
+  display: none;
+}
+
+.c-modal-sheet {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 24px;
+}
+
+.c-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--r-card);
+  border: var(--border-w) solid var(--line);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+}
+
+.c-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.c-table th,
+.c-table td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.c-table th {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--well-bg);
+}
+
+.c-table tr:last-child td {
+  border-bottom: 0;
+}

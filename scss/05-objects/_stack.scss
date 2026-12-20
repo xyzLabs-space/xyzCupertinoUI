@@ -1,0 +1,38 @@
+// 05-objects/_stack.scss
+.o-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.o-stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.o-stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.o-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.o-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.o-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}

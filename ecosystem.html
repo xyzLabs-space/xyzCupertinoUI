@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" data-corners="app" data-relief="tactile" data-surface="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XYZ Labs — Ecosystem Preview (v3 SCSS)</title>
+<link rel="stylesheet" href="dist/xyz-signal.css">
+</head>
+<body>
+<a class="skip-to-content" href="#main">Skip to content</a>
+
+<header class="c-glass-bar u-hide-print">
+  <div class="o-container o-between" style="flex-wrap:wrap;gap:10px;">
+    <div class="o-row" style="gap:10px;">
+      <a href="index.html" class="o-row" style="text-decoration:none;gap:8px;">
+        <span class="c-logo-box c-logo-box-sm" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+        </span>
+        <strong style="font-size:14.5px;letter-spacing:-0.02em;">XYZ Labs</strong>
+      </a>
+      <nav class="o-cluster" style="gap:4px;" aria-label="Primary">
+      <a class="c-nav-link" href="index.html">Landing</a>
+      <a class="c-nav-link" href="ecosystem.html" aria-current="page">Ecosystem</a>
+      <a class="c-nav-link" href="components.html">Sample List</a>
+      </nav>
+    </div>
+    <div class="o-cluster" style="gap:6px;">
+      <div class="c-seg" role="group" aria-label="Corner style">
+        <button type="button" class="c-seg-btn" data-set-corners="app" aria-pressed="true">App</button>
+        <button type="button" class="c-seg-btn" data-set-corners="catalina" aria-pressed="false">Catalina</button>
+      </div>
+      <div class="c-seg" role="group" aria-label="Relief">
+        <button type="button" class="c-seg-btn" data-set-relief="tactile" aria-pressed="true">Tactile</button>
+        <button type="button" class="c-seg-btn" data-set-relief="crisp" aria-pressed="false">Crisp</button>
+      </div>
+      <div class="c-seg" role="group" aria-label="Surface">
+        <button type="button" class="c-seg-btn" data-set-surface="light" aria-pressed="true">Light</button>
+        <button type="button" class="c-seg-btn" data-set-surface="operator" aria-pressed="false">Dark</button>
+      </div>
+      <select class="c-input" id="ecoTrade" aria-label="Trade Preset" style="width:auto;padding:6px 10px;font-size:12px;"><option value="bakery">Trade: Bakery</option><option value="food-truck">Food Truck</option><option value="cafe">Cafe</option><option value="barber">Barber</option><option value="gig-pro">Gig Pro</option></select><button type="button" class="c-btn c-btn-sm" data-toggle-sound aria-pressed="false">Sound: Off</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="o-section-tight">
+  <div class="o-container o-stack-lg">
+    <div class="o-between" style="flex-wrap:wrap;gap:10px;">
+      <div class="o-stack-sm">
+        <span class="c-eyebrow">Working Ecosystem Preview</span>
+        <h1>Six synchronized surfaces. One SCSS framework.</h1>
+        <p class="u-muted u-fs-sm">Tap <code>86</code> on <code>/deck</code>, send a Hold on <code>/live</code>, or ping <strong>Headed Over</strong> on <code>XYZ Pulse</code>—every card updates live.</p>
+      </div>
+      <a href="components.html" class="c-btn c-btn-sm">View Full Sample List →</a>
+    </div>
+
+    <div class="o-bento">
+      <section class="c-card o-stack" aria-label="XYZ Signal Storefront">
+        <div class="o-between">
+          <span class="c-eyebrow">1 · XYZ Signal /live</span>
+          <span id="ecoLiveBeacon"></span>
+        </div>
+        <div class="o-row">
+          <span class="c-logo-box" id="ecoLogo"></span>
+          <div style="min-width:0;flex:1;">
+            <h3 id="ecoShopName" style="font-size:16px;">Rise &amp; Crumb</h3>
+            <div class="u-fs-xs u-muted" id="ecoAddr">Mount Pleasant · Main &amp; 14th</div>
+          </div>
+        </div>
+        <div class="c-well u-fs-sm u-strong" id="ecoFlash">Warm sourdough out now!</div>
+        <div id="ecoMenu"></div>
+        <div id="ecoHoldBanner" class="c-alert c-alert-ok" hidden>
+          <div><strong id="ecoHoldItem">Hold active</strong><div class="u-fs-xs u-num" id="ecoHoldTime">29:59 remaining</div></div>
+          <button type="button" class="c-btn c-btn-sm" id="ecoHoldConfirm">Confirm</button>
+        </div>
+      </section>
+
+      <section class="c-card-operator o-stack" aria-label="XYZ Signal Owner Deck">
+        <div class="o-between">
+          <span class="c-eyebrow" style="color:#34d399;">2 · XYZ Signal /deck</span>
+          <span class="u-fs-xs u-muted u-num" id="ecoLease">Lease: 64m</span>
+        </div>
+        <div class="o-grid-3">
+          <div class="c-stat-box"><div class="c-stat-val" id="ecoViews">142</div><div class="u-fs-xs u-muted">Views</div></div>
+          <div class="c-stat-box"><div class="c-stat-val" id="ecoHeaded">19</div><div class="u-fs-xs u-muted">Headed</div></div>
+          <div class="c-stat-box"><div class="c-stat-val" id="ecoSales" style="color:#34d399;">14</div><div class="u-fs-xs u-muted" id="ecoRev">$245</div></div>
+        </div>
+        <div id="ecoUndo" class="c-well o-stack-sm" hidden>
+          <div class="o-between">
+            <strong style="font-size:12px;color:#fcd34d;" id="ecoUndoTxt">Broadcasting in 5s…</strong>
+            <button type="button" class="c-btn c-btn-amber c-btn-sm" id="ecoUndoBtn">Undo</button>
+          </div>
+          <div class="c-trough"><div class="c-trough-fill c-trough-fill-amber" id="ecoUndoBar" style="width:100%;"></div></div>
+        </div>
+        <div class="o-grid-2">
+          <button type="button" class="c-btn c-btn-green c-btn-sm" id="ecoOpenBtn" style="min-height:52px;">OPEN STORE</button>
+          <button type="button" class="c-btn c-btn-amber c-btn-sm" id="ecoFlashBtn" style="min-height:52px;">FLASH DROP</button>
+        </div>
+        <div>
+          <div class="u-fs-xs u-muted u-strong" style="margin-bottom:6px;text-transform:uppercase;">Tap to 86 (Syncs Card 1)</div>
+          <div class="o-grid-2" id="ecoTiles"></div>
+        </div>
+      </section>
+
+      <section class="c-card o-stack" aria-label="XYZ Pulse Live Radar">
+        <div class="o-between">
+          <span class="c-eyebrow">3 · XYZ Pulse (70/30 Radar)</span>
+          <span class="c-tag c-tag-ok u-mono">c2b2q</span>
+        </div>
+        <div class="c-radar">
+          <div class="c-radar-hud">
+            <span>GEOHASH: c2b2q · 8m walk</span>
+            <span id="radarStatus">3 active doors</span>
+          </div>
+          <svg viewBox="0 0 320 200" width="100%" height="100%" role="img" aria-label="Live proximity radar map">
+            <circle cx="160" cy="106" r="32" fill="none" stroke="rgba(16,185,129,0.22)" stroke-dasharray="3 3"/>
+            <circle cx="160" cy="106" r="64" fill="none" stroke="rgba(16,185,129,0.16)" stroke-dasharray="3 3"/>
+            <circle cx="160" cy="106" r="96" fill="none" stroke="rgba(16,185,129,0.10)"/>
+            <polyline points="118,86 160,106 218,128" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <circle cx="118" cy="86" r="6" fill="#06b6d4"/>
+            <circle cx="218" cy="128" r="6" fill="#10b981"/>
+            <circle id="radarPulseRing" cx="160" cy="106" r="10" fill="none" stroke="#f59e0b" stroke-width="2" class="c-radar-pulse"/>
+            <circle id="radarCoreDot" cx="160" cy="106" r="7" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+            <text x="160" y="130" text-anchor="middle" fill="#f5f6f8" font-size="10" font-weight="700" id="radarLabel">Rise &amp; Crumb</text>
+          </svg>
+        </div>
+        <div class="c-well o-between">
+          <div>
+            <div class="u-strong" style="font-size:13px;">Walking Loop · 2 stops nearby</div>
+            <div class="u-fs-xs u-muted">No paid ad auctions · Δt decay</div>
+          </div>
+          <button type="button" class="c-btn c-btn-accent c-btn-sm" id="ecoHeadedBtn">I'm Headed Over</button>
+        </div>
+      </section>
+
+      <section class="c-card o-stack" aria-label="The Weekend Pulse Digest">
+        <div class="o-between">
+          <span class="c-eyebrow">4 · The Weekend Pulse</span>
+          <span class="c-tag">CASL Separate</span>
+        </div>
+        <h3>5 Fresh Drops &amp; Trucks Open Near You</h3>
+        <p class="u-fs-sm u-muted">Standalone opt-in list owned by XYZ Labs. Never scraped from any merchant's private SQLite pod.</p>
+        <form id="digestForm" class="o-stack-sm">
+          <input class="c-input" type="email" placeholder="you@vancouver.local" required>
+          <label class="c-well o-row" style="gap:8px;cursor:pointer;align-items:flex-start;">
+            <input type="checkbox" id="digestConsent" style="width:16px;height:16px;margin-top:2px;">
+            <span class="u-fs-xs u-muted">I opt in to the weekly Weekend Pulse digest from XYZ Labs. Unsubscribe anytime.</span>
+          </label>
+          <button type="submit" class="c-btn c-btn-accent" id="digestBtn" data-state="idle">Subscribe to Digest</button>
+        </form>
+      </section>
+
+      <section class="c-card-operator o-stack" aria-label="Docker Sovereign Pod Telemetry">
+        <div class="o-between">
+          <span class="c-eyebrow" style="color:#67e8f9;">5 · Docker Sovereign Pod</span>
+          <span class="c-tag c-tag-ok" id="podStatusTag">RUNNING</span>
+        </div>
+        <div class="o-grid-2">
+          <div class="c-stat-box"><div class="c-stat-val">18 MB</div><div class="u-fs-xs u-muted">Go Binary RAM</div></div>
+          <div class="c-stat-box"><div class="c-stat-val">~$5/mo</div><div class="u-fs-xs u-muted">VPS Spec Parity</div></div>
+        </div>
+        <div class="c-well o-stack-sm u-fs-xs u-mono">
+          <div class="o-between"><span>CGO_ENABLED=0</span><span style="color:#34d399;">OK</span></div>
+          <div class="o-between"><span>SQLite WAL</span><span style="color:#34d399;">127.0.0.1</span></div>
+          <div class="o-between"><span>Litestream v0.5</span><span style="color:#34d399;">synced</span></div>
+        </div>
+        <button type="button" class="c-btn c-btn-sm" id="restartPodBtn">Test Container Restart</button>
+      </section>
+
+      <section class="c-card o-stack" aria-label="60-Second Digital Leak Scorecard">
+        <div class="o-between">
+          <span class="c-eyebrow">6 · 60-Sec Leak Scorecard</span>
+          <span class="c-tag c-tag-warn u-num" id="leakScoreBadge">Score: 6/10</span>
+        </div>
+        <div class="o-stack-sm" id="leakChecks"></div>
+        <div class="c-well u-fs-sm" id="leakRec">Toggle checks to see recommended XYZ wedge.</div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="js/xyz-ui.js"></script>
+<script>
+(function () {
+  const UI = window.XYZUI;
+  let pod = JSON.parse(JSON.stringify(UI.PRESETS.bakery));
+  let views = 142, headed = 19, sales = 14, rev = 245;
+  let holdSecs = 0, holdTimer = null, undoTimer = null, undoLeft = 5, pendingBeacon = null;
+
+  const BEACON_COLORS = {
+    GREEN_OPEN: '#10b981', AMBER_FLASH: '#f59e0b', CYAN_SLOT: '#06b6d4', CORAL_SCARCITY: '#f43f5e', STANDBY: '#6b7280'
+  };
+
+  function renderEco() {
+    UI.applyAccent(pod.accent);
+    document.getElementById('ecoLogo').innerHTML = UI.iconSVG(pod.icon, 22);
+    document.getElementById('ecoShopName').textContent = pod.name;
+    document.getElementById('ecoAddr').textContent = pod.hood + ' · ' + pod.addr;
+    document.getElementById('ecoFlash').textContent = pod.flash;
+    document.getElementById('ecoLiveBeacon').innerHTML = UI.beaconHTML(pod.beacon);
+    document.getElementById('ecoViews').textContent = views;
+    document.getElementById('ecoHeaded').textContent = headed;
+    document.getElementById('ecoSales').textContent = sales;
+    document.getElementById('ecoRev').textContent = '$' + rev.toFixed(0);
+    document.getElementById('radarLabel').textContent = pod.name.split(' ').slice(0, 2).join(' ');
+    const rc = BEACON_COLORS[pod.beacon] || '#10b981';
+    document.getElementById('radarCoreDot').setAttribute('fill', rc);
+    document.getElementById('radarPulseRing').setAttribute('stroke', rc);
+
+    const sorted = [...pod.items.filter(i => !i.is86), ...pod.items.filter(i => i.is86)];
+    document.getElementById('ecoMenu').innerHTML = sorted.map(it =>
+      '<div class="c-menu-row ' + (it.is86 ? 'is-86' : '') + '">' +
+        '<div><div class="c-menu-name">' + UI.esc(it.name) + '</div><div class="u-fs-xs u-muted u-num">' + (it.is86 ? 'SOLD OUT (86)' : it.stock + ' left · $' + it.price.toFixed(2)) + '</div></div>' +
+        (it.is86 ? '' : '<button type="button" class="c-btn c-btn-sm" data-hold="' + it.id + '">Hold</button>') +
+      '</div>'
+    ).join('');
+
+    document.getElementById('ecoTiles').innerHTML = pod.items.map(it =>
+      '<button type="button" class="c-tile-86 ' + (it.is86 ? 'is-86' : '') + '" data-t86="' + it.id + '">' +
+        '<strong style="font-size:12px;">' + UI.esc(it.name) + '</strong>' +
+        '<span class="u-fs-xs u-muted u-num">' + (it.is86 ? 'RESTOCK' : it.stock + ' left') + '</span>' +
+      '</button>'
+    ).join('');
+  }
+
+  document.getElementById('ecoTrade').onchange = e => {
+    pod = JSON.parse(JSON.stringify(UI.PRESETS[e.target.value]));
+    UI.clickSound(520); renderEco();
+  };
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-t86]');
+    if (t) {
+      const it = pod.items.find(x => x.id === t.dataset.t86);
+      if (it) { it.is86 = !it.is86; if (!it.is86 && it.stock === 0) it.stock = 5; UI.clickSound(460); renderEco(); }
+      return;
+    }
+    const h = e.target.closest('[data-hold]');
+    if (h) {
+      const it = pod.items.find(x => x.id === h.dataset.hold);
+      if (it && it.stock > 0) it.stock -= 1;
+      headed += 1; holdSecs = 1800;
+      document.getElementById('ecoHoldBanner').hidden = false;
+      document.getElementById('ecoHoldItem').textContent = 'Hold: ' + (it ? it.name : 'Item');
+      clearInterval(holdTimer);
+      holdTimer = setInterval(() => {
+        holdSecs = Math.max(0, holdSecs - 1);
+        document.getElementById('ecoHoldTime').textContent =
+          String(Math.floor(holdSecs / 60)).padStart(2, '0') + ':' + String(holdSecs % 60).padStart(2, '0') + ' remaining';
+      }, 1000);
+      UI.clickSound(620); UI.toast('Hold pass minted & Headed +1'); renderEco();
+    }
+  });
+
+  document.getElementById('ecoHoldConfirm').onclick = () => {
+    clearInterval(holdTimer);
+    document.getElementById('ecoHoldBanner').hidden = true;
+    sales += 1; rev += pod.ticket;
+    UI.clickSound(720); UI.toast('Counter sale logged to /deck ROI!'); renderEco();
+  };
+
+  function startUndo(lbl, b) {
+    clearInterval(undoTimer); pendingBeacon = b; undoLeft = 5;
+    document.getElementById('ecoUndo').hidden = false;
+    document.getElementById('ecoUndoTxt').textContent = lbl + ' in 5s…';
+    document.getElementById('ecoUndoBar').style.width = '100%';
+    UI.clickSound(500);
+    undoTimer = setInterval(() => {
+      undoLeft -= 1;
+      if (undoLeft <= 0) {
+        clearInterval(undoTimer); document.getElementById('ecoUndo').hidden = true;
+        pod.beacon = pendingBeacon; document.getElementById('ecoLease').textContent = 'Lease: 90m';
+        UI.toast('Emitted ' + pendingBeacon + ' to XYZ Pulse!'); renderEco();
+      } else {
+        document.getElementById('ecoUndoTxt').textContent = lbl + ' in ' + undoLeft + 's…';
+        document.getElementById('ecoUndoBar').style.width = (undoLeft * 20) + '%';
+      }
+    }, 1000);
+  }
+  document.getElementById('ecoOpenBtn').onclick = () => startUndo('Opening store', 'GREEN_OPEN');
+  document.getElementById('ecoFlashBtn').onclick = () => startUndo('Flash SMS blast', 'AMBER_FLASH');
+  document.getElementById('ecoUndoBtn').onclick = () => {
+    clearInterval(undoTimer); document.getElementById('ecoUndo').hidden = true; UI.toast('Cancelled — 0 SMS sent');
+  };
+  document.getElementById('ecoHeadedBtn').onclick = () => {
+    headed += 1; UI.clickSound(660); UI.toast('Anonymous arrival ping sent to /deck!'); renderEco();
+  };
+
+  document.getElementById('digestForm').onsubmit = e => {
+    e.preventDefault();
+    const btn = document.getElementById('digestBtn');
+    if (!document.getElementById('digestConsent').checked) {
+      btn.dataset.state = 'error'; UI.toast('Check CASL consent first.');
+      setTimeout(() => btn.dataset.state = 'idle', 1200); return;
+    }
+    btn.dataset.state = 'submitting'; btn.textContent = 'Saving…';
+    setTimeout(() => {
+      btn.dataset.state = 'success'; btn.textContent = '✓ Subscribed';
+      UI.clickSound(720); UI.toast('Added to separate Weekend Pulse table');
+    }, 450);
+  };
+
+  document.getElementById('restartPodBtn').onclick = () => {
+    const tag = document.getElementById('podStatusTag');
+    tag.className = 'c-tag c-tag-warn'; tag.textContent = 'RESTARTING';
+    UI.clickSound(420);
+    setTimeout(() => {
+      tag.className = 'c-tag c-tag-ok'; tag.textContent = 'RUNNING';
+      UI.toast('Pod booted cleanly in 0.4s (WAL intact)');
+    }, 650);
+  };
+
+  const CHECKS = [
+    { id: 'c1', label: 'Google Business hours synced', on: true },
+    { id: 'c2', label: 'Apple Business place card claimed', on: false },
+    { id: 'c3', label: 'Dietary / service JSON-LD schema', on: false },
+    { id: 'c4', label: 'Missed-call text-back active', on: false },
+    { id: 'c5', label: 'Sub-1s mobile storefront speed', on: true }
+  ];
+  function renderLeak() {
+    const misses = CHECKS.filter(c => !c.on).length;
+    const score = misses * 2;
+    document.getElementById('leakScoreBadge').textContent = 'Leak Score: ' + score + '/10';
+    document.getElementById('leakChecks').innerHTML = CHECKS.map(c =>
+      '<label class="o-between" style="cursor:pointer;font-size:12.5px;">' +
+        '<span>' + c.label + '</span>' +
+        '<input type="checkbox" data-lc="' + c.id + '" ' + (c.on ? 'checked' : '') + ' style="width:17px;height:17px;">' +
+      '</label>'
+    ).join('');
+    document.getElementById('leakRec').textContent =
+      score === 0 ? 'Low leakage — pitch XYZ Pulse feature slot or POS Bridge.'
+      : score <= 4 ? 'Moderate leakage — bundle Missed-Call Text-Back into Tier 1.'
+      : 'High leakage — lead with "Verified & Bookable" Launch Pack first.';
+  }
+  document.getElementById('leakChecks').onchange = e => {
+    const c = CHECKS.find(x => x.id === e.target.dataset.lc);
+    if (c) { c.on = e.target.checked; UI.clickSound(500); renderLeak(); }
+  };
+
+  renderEco();
+  renderLeak();
+})();
+</script>
+</body>
+</html>

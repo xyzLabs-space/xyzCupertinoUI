@@ -1,0 +1,60 @@
+// 01-settings/_colors.scss
+// Output-free design tokens (Law 1: 0 bytes emitted, !default overrides).
+
+$surface-light: (
+  "bg": #e6e5e0,
+  "bg-glow": rgba(255, 255, 255, 0.72),
+  "card-top": #ffffff,
+  "card-bot": #f6f5f1,
+  "card-solid": #ffffff,
+  "well": #ebeae4,
+  "ink": #111214,
+  "muted": #505158,
+  "line": rgba(17, 18, 20, 0.13),
+  "line-strong": #111214,
+  "nav-bg": rgba(244, 243, 239, 0.84)
+) !default;
+
+$surface-operator: (
+  "bg": #14161a,
+  "bg-glow": rgba(255, 255, 255, 0.045),
+  "card-top": #272a32,
+  "card-bot": #1c1f26,
+  "card-solid": #20232a,
+  "well": #0e1014,
+  "ink": #f5f6f8,
+  "muted": #a1a5ae,
+  "line": rgba(255, 255, 255, 0.11),
+  "line-strong": rgba(255, 255, 255, 0.30),
+  "nav-bg": rgba(20, 22, 26, 0.84)
+) !default;
+
+$beacons: (
+  "open": #10b981,
+  "open-dark": #047857,
+  "flash": #f59e0b,
+  "flash-dark": #92400e,
+  "slot": #06b6d4,
+  "slot-dark": #0e7490,
+  "scarcity": #f43f5e,
+  "scarcity-dark": #9f1239,
+  "standby": #6b7280,
+  "standby-dark": #374151
+) !default;
+
+$brand-defaults: (
+  "accent": #b45309,
+  "accent-ink": #ffffff,
+  "accent-dark": #853c06
+) !default;
+
+$swatches: (
+  "bakery": #b45309,
+  "food-truck": #c2410c,
+  "cafe": #0f766e,
+  "barber": #1d4ed8,
+  "gig-pro": #0e7490,
+  "plum": #6d28d9,
+  "crimson": #be123c,
+  "forest": #15803d
+) !default;

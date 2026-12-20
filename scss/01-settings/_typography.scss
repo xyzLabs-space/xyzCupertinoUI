@@ -1,0 +1,22 @@
+// 01-settings/_typography.scss
+// Output-free fluid typography scale (SF Pro system stack + clamp() scaling).
+
+$font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif !default;
+$font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace !default;
+
+$type-scale: (
+  "xs": clamp(0.6875rem, 0.66rem + 0.12vw, 0.75rem),
+  "sm": clamp(0.8125rem, 0.79rem + 0.14vw, 0.875rem),
+  "base": clamp(0.9375rem, 0.90rem + 0.22vw, 1.03125rem),
+  "lg": clamp(1.125rem, 1.04rem + 0.45vw, 1.375rem),
+  "xl": clamp(1.375rem, 1.18rem + 1vw, 2rem),
+  "hero": clamp(2rem, 1.5rem + 2.5vw, 3.25rem)
+) !default;
+
+$measure-min: 52ch !default;
+$measure-ideal: 65ch !default;
+$measure-max: 78ch !default;
+$leading-tight: 1.14 !default;
+$leading-base: 1.48 !default;
+$tracking-tight: -0.024em !default;
+$tracking-caps: 0.06em !default;

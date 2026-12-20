@@ -1,0 +1,39 @@
+/* XYZ Signal Style Guide Chrome CSS v3.0.0 */
+.sg-section {
+  scroll-margin-top: 84px;
+}
+
+.sg-specimen {
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-tile);
+  padding: 14px;
+  background: var(--well-bg);
+}
+
+.sg-token-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+}
+
+.sg-token-row:last-child {
+  border-bottom: 0;
+}
+
+.sg-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sg-color-chip {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}

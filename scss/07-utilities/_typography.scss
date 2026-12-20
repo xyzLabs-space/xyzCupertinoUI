@@ -1,0 +1,32 @@
+// 07-utilities/_typography.scss
+.u-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.u-mono {
+  font-family: var(--font-mono);
+}
+
+.u-muted {
+  color: var(--muted);
+}
+
+.u-measure {
+  max-width: var(--measure);
+}
+
+.u-center {
+  text-align: center;
+}
+
+.u-fs-xs {
+  font-size: var(--fs-xs);
+}
+
+.u-fs-sm {
+  font-size: var(--fs-sm);
+}
+
+.u-strong {
+  font-weight: 800;
+}

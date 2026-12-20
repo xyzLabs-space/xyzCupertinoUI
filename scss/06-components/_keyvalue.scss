@@ -1,0 +1,4 @@
+.c-kv-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+.c-kv-row:last-child { border-bottom: 0; }
+.c-kv-key { color: var(--muted); font-family: var(--font-mono); font-size: var(--fs-xs); }
+.c-kv-val { font-family: var(--font-mono); font-weight: 700; text-align: right; }

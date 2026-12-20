@@ -1,0 +1,31 @@
+// 02-tools/_functions.scss
+// Output-free getters bridging 01-settings maps safely.
+@use "../01-settings" as cfg;
+@use "validation" as guard;
+
+@function space($key) {
+  @return guard.assert-key(cfg.$space-scale, $key, "$space-scale");
+}
+
+@function type-size($key) {
+  @return guard.assert-key(cfg.$type-scale, $key, "$type-scale");
+}
+
+@function radius($key, $mode: "app") {
+  @if $mode == "catalina" {
+    @return guard.assert-key(cfg.$radii-catalina, $key, "$radii-catalina");
+  }
+  @return guard.assert-key(cfg.$radii-app, $key, "$radii-app");
+}
+
+@function beacon($key) {
+  @return guard.assert-key(cfg.$beacons, $key, "$beacons");
+}
+
+@function bp($key) {
+  @return guard.assert-key(cfg.$breakpoints, $key, "$breakpoints");
+}
+
+@function z($key) {
+  @return guard.assert-key(cfg.$z-layers, $key, "$z-layers");
+}

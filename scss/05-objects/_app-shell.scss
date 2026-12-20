@@ -1,0 +1,21 @@
+@use "../02-tools" as tools;
+
+.o-app-shell { display: grid; min-height: calc(100vh - 56px); }
+.o-app-sidebar { display: none; }
+.o-app-main { min-width: 0; padding: var(--sp-4); padding-bottom: calc(var(--sp-7) + env(safe-area-inset-bottom)); }
+@include tools.above("lg") {
+  .o-app-shell { grid-template-columns: 232px minmax(0, 1fr); }
+  .o-app-sidebar { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-4); border-right: 1px solid var(--line); background: var(--well-bg); }
+  .o-app-main { padding-bottom: var(--sp-6); }
+}
+.o-split-inspector { display: grid; gap: var(--sp-4); }
+@include tools.above("lg") {
+  .o-split-inspector { grid-template-columns: minmax(0, 1fr) 310px; align-items: start; }
+}
+.o-bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: tools.z("sticky");
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  background: var(--nav-bg); backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+}
+@include tools.above("lg") { .o-bottom-nav { display: none; } }

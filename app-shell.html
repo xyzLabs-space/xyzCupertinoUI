@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-corners="app" data-relief="tactile" data-surface="operator" data-density="standard">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XYZ Signal — App Shell Starter</title>
+<link rel="stylesheet" href="dist/xyz-signal.css">
+</head>
+<body>
+<header class="c-glass-bar">
+  <div class="o-container o-between">
+    <strong>XYZ Signal · Pod Modeler</strong>
+    <div class="c-seg" id="densitySeg">
+      <button type="button" class="c-seg-btn" data-d="compact">Compact</button>
+      <button type="button" class="c-seg-btn is-active" data-d="standard">Standard</button>
+      <button type="button" class="c-seg-btn" data-d="touch">Touch</button>
+    </div>
+  </div>
+</header>
+<div class="o-app-shell">
+  <aside class="o-app-sidebar">
+    <span class="c-eyebrow">Fleet Pods</span>
+    <a class="c-nav-link" href="#" aria-current="page">rise-and-crumb</a>
+    <a class="c-nav-link" href="#">taco-norte</a>
+    <a class="c-nav-link" href="#">cedar-steam</a>
+  </aside>
+  <main class="o-app-main o-stack">
+    <div class="c-toolbar">
+      <div class="o-cluster"><span class="c-tag c-tag-ok">c2b2q</span><span class="u-mono u-fs-xs">Tier 1 · $59 CAD/mo</span></div>
+      <button type="button" class="c-btn c-btn-accent c-btn-sm">Export merchant.yaml</button>
+    </div>
+    <div class="o-grid-3">
+      <div class="c-card"><div class="c-eyebrow">Net Margin</div><div class="c-kpi-val">76%</div><div class="c-kpi-delta c-tag-ok">+$45/mo</div></div>
+      <div class="c-card"><div class="c-eyebrow">SMS Guard</div><div class="c-kpi-val">142/1000</div><div class="c-kpi-delta u-muted">5-miss prune</div></div>
+      <div class="c-card"><div class="c-eyebrow">Pod Spec</div><div class="c-kpi-val">512 MB</div><div class="c-kpi-delta u-muted">$5 VPS parity</div></div>
+    </div>
+    <div class="o-split-inspector">
+      <section class="c-card o-stack">
+        <div class="c-empty">
+          <div class="u-strong">No active campaign drafts</div>
+          <div class="u-fs-sm u-muted">Trigger <code>OPEN</code> or model a rainy-day <code>FLASH</code> drop.</div>
+        </div>
+      </section>
+      <aside class="c-card">
+        <div class="c-eyebrow" style="margin-bottom:6px;">Inspector</div>
+        <div class="c-kv-row"><span class="c-kv-key">runtime</span><span class="c-kv-val">docker-pod</span></div>
+        <div class="c-kv-row"><span class="c-kv-key">db</span><span class="c-kv-val">sqlite-wal</span></div>
+        <div class="c-kv-row"><span class="c-kv-key">lease_ttl</span><span class="c-kv-val">90m</span></div>
+      </aside>
+    </div>
+  </main>
+</div>
+<nav class="o-bottom-nav" aria-label="Mobile navigation">
+  <a class="c-nav-link" href="#" aria-current="page">Model</a>
+  <a class="c-nav-link" href="ecosystem.html">Radar</a>
+  <a class="c-nav-link" href="components.html">Tokens</a>
+</nav>
+<script>
+document.getElementById("densitySeg").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-d]");
+  if (!btn) return;
+  document.documentElement.setAttribute("data-density", btn.dataset.d);
+  document.querySelectorAll("#densitySeg .c-seg-btn").forEach(b => b.classList.toggle("is-active", b === btn));
+});
+</script>
+</body>
+</html>

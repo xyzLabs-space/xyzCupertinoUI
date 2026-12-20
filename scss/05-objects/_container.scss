@@ -1,0 +1,63 @@
+// 05-objects/_container.scss
+@use "../01-settings" as cfg;
+@use "../02-tools" as tools;
+
+.o-container {
+  width: 100%;
+  max-width: cfg.$container-max;
+  margin-inline: auto;
+  padding-inline: var(--sp-fluid-sm);
+}
+
+.o-container-narrow {
+  width: 100%;
+  max-width: cfg.$container-split;
+  margin-inline: auto;
+  padding-inline: var(--sp-fluid-sm);
+}
+
+.o-pod-shell {
+  width: 100%;
+  max-width: cfg.$container-pod;
+  margin-inline: auto;
+  padding: var(--sp-4);
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.o-split-rail {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.o-hero-grid {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+@include tools.above("md") {
+  .o-split-rail {
+    grid-template-columns: 360px 1fr;
+    gap: var(--sp-5);
+    align-items: start;
+  }
+
+  .o-hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--sp-6);
+    align-items: center;
+  }
+}
+
+.o-sticky-rail {
+  position: sticky;
+  top: 76px;
+}
+
+.o-section {
+  padding-block: var(--sp-fluid-lg);
+}
+
+.o-section-tight {
+  padding-block: var(--sp-6);
+}

@@ -1,0 +1,9 @@
+// 04-elements/_media.scss
+img, svg {
+  max-width: 100%;
+  display: block;
+}
+
+img {
+  height: auto;
+}

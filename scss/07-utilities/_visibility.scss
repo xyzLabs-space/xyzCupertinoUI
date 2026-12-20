@@ -1,0 +1,22 @@
+// 07-utilities/_visibility.scss
+@use "../02-tools" as tools;
+
+.u-full {
+  width: 100%;
+}
+
+.u-hide-mobile {
+  display: none;
+}
+
+@include tools.above("md") {
+  .u-hide-mobile {
+    display: inline-flex;
+  }
+}
+
+@media print {
+  .u-hide-print {
+    display: none !important;
+  }
+}

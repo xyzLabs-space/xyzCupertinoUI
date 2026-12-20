@@ -1,0 +1,7 @@
+// 03-generic/_box-sizing.scss
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}

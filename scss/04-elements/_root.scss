@@ -1,0 +1,136 @@
+// 04-elements/_root.scss
+// Single one-way bridge from Sass maps into runtime CSS custom properties (Law 1).
+@use "sass:map";
+@use "../01-settings" as cfg;
+
+:root {
+  --font-sans: #{cfg.$font-sans};
+  --font-mono: #{cfg.$font-mono};
+
+  --fs-xs: #{map.get(cfg.$type-scale, "xs")};
+  --fs-sm: #{map.get(cfg.$type-scale, "sm")};
+  --fs-base: #{map.get(cfg.$type-scale, "base")};
+  --fs-lg: #{map.get(cfg.$type-scale, "lg")};
+  --fs-xl: #{map.get(cfg.$type-scale, "xl")};
+  --fs-hero: #{map.get(cfg.$type-scale, "hero")};
+  --leading-tight: #{cfg.$leading-tight};
+  --leading-base: #{cfg.$leading-base};
+  --tracking-tight: #{cfg.$tracking-tight};
+  --tracking-caps: #{cfg.$tracking-caps};
+  --measure: #{cfg.$measure-ideal};
+
+  --sp-1: #{map.get(cfg.$space-scale, "1")};
+  --sp-2: #{map.get(cfg.$space-scale, "2")};
+  --sp-3: #{map.get(cfg.$space-scale, "3")};
+  --sp-4: #{map.get(cfg.$space-scale, "4")};
+  --sp-5: #{map.get(cfg.$space-scale, "5")};
+  --sp-6: #{map.get(cfg.$space-scale, "6")};
+  --sp-7: #{map.get(cfg.$space-scale, "7")};
+  --sp-8: #{map.get(cfg.$space-scale, "8")};
+  --sp-fluid-sm: #{map.get(cfg.$space-scale, "fluid-sm")};
+  --sp-fluid: #{map.get(cfg.$space-scale, "fluid")};
+  --sp-fluid-lg: #{map.get(cfg.$space-scale, "fluid-lg")};
+
+  --tap-public: #{cfg.$tap-public};
+  --tap-deck: #{cfg.$tap-deck};
+
+  --r-card: #{map.get(cfg.$radii-app, "card")};
+  --r-tile: #{map.get(cfg.$radii-app, "tile")};
+  --r-btn: #{map.get(cfg.$radii-app, "btn")};
+  --r-input: #{map.get(cfg.$radii-app, "input")};
+  --r-bezel: #{map.get(cfg.$radii-app, "bezel")};
+  --r-pill: #{map.get(cfg.$radii-app, "pill")};
+
+  --c-open: #{map.get(cfg.$beacons, "open")};
+  --c-open-dark: #{map.get(cfg.$beacons, "open-dark")};
+  --c-flash: #{map.get(cfg.$beacons, "flash")};
+  --c-flash-dark: #{map.get(cfg.$beacons, "flash-dark")};
+  --c-slot: #{map.get(cfg.$beacons, "slot")};
+  --c-slot-dark: #{map.get(cfg.$beacons, "slot-dark")};
+  --c-scarcity: #{map.get(cfg.$beacons, "scarcity")};
+  --c-scarcity-dark: #{map.get(cfg.$beacons, "scarcity-dark")};
+  --c-standby: #{map.get(cfg.$beacons, "standby")};
+
+  --accent: #{map.get(cfg.$brand-defaults, "accent")};
+  --accent-ink: #{map.get(cfg.$brand-defaults, "accent-ink")};
+  --accent-dark: #{map.get(cfg.$brand-defaults, "accent-dark")};
+
+  --bg: #{map.get(cfg.$surface-light, "bg")};
+  --bg-glow: #{map.get(cfg.$surface-light, "bg-glow")};
+  --card-bg: linear-gradient(180deg, #{map.get(cfg.$surface-light, "card-top")} 0%, #{map.get(cfg.$surface-light, "card-bot")} 100%);
+  --card-solid: #{map.get(cfg.$surface-light, "card-solid")};
+  --well-bg: #{map.get(cfg.$surface-light, "well")};
+  --nav-bg: #{map.get(cfg.$surface-light, "nav-bg")};
+  --ink: #{map.get(cfg.$surface-light, "ink")};
+  --muted: #{map.get(cfg.$surface-light, "muted")};
+  --line: #{map.get(cfg.$surface-light, "line")};
+  --line-strong: #{map.get(cfg.$surface-light, "line-strong")};
+  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 1px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --well-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.11), inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --btn-bg: linear-gradient(180deg, #ffffff 0%, #eaeae5 100%);
+  --btn-shadow: 0 3px 0 rgba(0, 0, 0, 0.14), 0 4px 10px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --border-w: 1px;
+}
+
+[data-corners="catalina"] {
+  --r-card: #{map.get(cfg.$radii-catalina, "card")};
+  --r-tile: #{map.get(cfg.$radii-catalina, "tile")};
+  --r-btn: #{map.get(cfg.$radii-catalina, "btn")};
+  --r-input: #{map.get(cfg.$radii-catalina, "input")};
+  --r-bezel: #{map.get(cfg.$radii-catalina, "bezel")};
+}
+
+[data-surface="operator"] {
+  --bg: #{map.get(cfg.$surface-operator, "bg")};
+  --bg-glow: #{map.get(cfg.$surface-operator, "bg-glow")};
+  --card-bg: linear-gradient(180deg, #{map.get(cfg.$surface-operator, "card-top")} 0%, #{map.get(cfg.$surface-operator, "card-bot")} 100%);
+  --card-solid: #{map.get(cfg.$surface-operator, "card-solid")};
+  --well-bg: #{map.get(cfg.$surface-operator, "well")};
+  --nav-bg: #{map.get(cfg.$surface-operator, "nav-bg")};
+  --ink: #{map.get(cfg.$surface-operator, "ink")};
+  --muted: #{map.get(cfg.$surface-operator, "muted")};
+  --line: #{map.get(cfg.$surface-operator, "line")};
+  --line-strong: #{map.get(cfg.$surface-operator, "line-strong")};
+  --card-shadow: 0 5px 14px rgba(0, 0, 0, 0.45), 0 1px 1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  --well-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.68), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --btn-bg: linear-gradient(180deg, #323640 0%, #242831 100%);
+  --btn-shadow: 0 3px 0 #0b0c0f, 0 5px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: var(--ink);
+}
+
+[data-relief="crisp"] {
+  --card-bg: var(--card-solid);
+  --card-shadow: none;
+  --well-shadow: none;
+  --btn-shadow: none;
+  --border-w: 2px;
+  --line: var(--line-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-density="compact"] {
+  --sp-4: 10px;
+  --sp-3: 8px;
+  --tap-public: 34px;
+  --fs-base: clamp(0.8125rem, 0.79rem + 0.12vw, 0.875rem);
+}
+[data-density="standard"] {
+  --sp-4: 14px;
+  --sp-3: 12px;
+  --tap-public: 44px;
+  --fs-base: clamp(0.9375rem, 0.90rem + 0.22vw, 1.03125rem);
+}
+[data-density="touch"] {
+  --sp-4: 18px;
+  --sp-3: 14px;
+  --tap-public: 54px;
+  --tap-deck: 72px;
+  --fs-base: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+}

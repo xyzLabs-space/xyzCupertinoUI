@@ -1,0 +1,15 @@
+{
+  "name": "xyz-signal-scss",
+  "version": "3.0.0",
+  "description": "XYZ Labs v3 Apple Skeuomorphic Minimalism SCSS-to-CSS Framework (ITCSS + 7-1 Hybrid)",
+  "private": true,
+  "scripts": {
+    "build": "sass scss/main.scss dist/xyz-signal.css --no-source-map && sass scss/main.scss dist/xyz-signal.min.css --style=compressed --no-source-map && sass scss/styleguide.scss dist/xyz-styleguide.css --no-source-map",
+    "watch": "sass --watch scss/main.scss:dist/xyz-signal.css",
+    "check": "python3 scripts/check-laws.py",
+    "release": "bash scripts/build.sh"
+  },
+  "devDependencies": {
+    "sass": "^1.83.0"
+  }
+}

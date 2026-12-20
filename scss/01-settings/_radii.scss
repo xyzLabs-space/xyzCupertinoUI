@@ -1,0 +1,20 @@
+// 01-settings/_radii.scss
+// Output-free radius presets for Apple App vs macOS Catalina corners.
+
+$radii-app: (
+  "card": 16px,
+  "tile": 12px,
+  "btn": 10px,
+  "input": 10px,
+  "bezel": 38px,
+  "pill": 999px
+) !default;
+
+$radii-catalina: (
+  "card": 6px,
+  "tile": 5px,
+  "btn": 5px,
+  "input": 5px,
+  "bezel": 14px,
+  "pill": 999px
+) !default;

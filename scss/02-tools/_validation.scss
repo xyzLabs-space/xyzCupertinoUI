@@ -1,0 +1,10 @@
+// 02-tools/_validation.scss
+// Output-free compile-time contract checks (Law 4).
+@use "sass:map";
+
+@function assert-key($map, $key, $map-name) {
+  @if not map.has-key($map, $key) {
+    @error "XYZ SCSS: Unknown key '#{$key}' in map '#{$map-name}'. Available keys: #{map.keys($map)}";
+  }
+  @return map.get($map, $key);
+}
