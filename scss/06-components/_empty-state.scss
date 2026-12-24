@@ -1,1 +1,10 @@
-.c-empty { text-align: center; padding: var(--sp-6) var(--sp-4); border: 1px dashed var(--line-strong); border-radius: var(--r-card); background: var(--well-bg); }
+// 06-components/_empty-state.scss
+// Standalone empty-state placeholder panel.
+
+.c-empty {
+  text-align: center;
+  padding: var(--sp-6, 32px) var(--sp-4, 16px);
+  border: 1px dashed var(--line-strong, #111214);
+  border-radius: var(--r-card, 16px);
+  background: var(--well-bg, #ebeae4);
+}

@@ -1,1 +1,15 @@
-.c-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-3); border-radius: var(--r-card); background: var(--card-bg); border: var(--border-w) solid var(--line); box-shadow: var(--card-shadow); }
+// 06-components/_toolbar.scss
+// Standalone horizontal action toolbar component.
+
+.c-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2, 8px);
+  padding: var(--sp-3, 12px);
+  border-radius: var(--r-card, 16px);
+  background: var(--card-bg, #ffffff);
+  border: var(--border-w, 1px) solid var(--line, rgba(17, 18, 20, 0.13));
+  box-shadow: var(--card-shadow, 0 2px 6px rgba(0, 0, 0, 0.07));
+}

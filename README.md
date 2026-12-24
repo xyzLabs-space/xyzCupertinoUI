@@ -1,45 +1,155 @@
-# XYZ Signal SCSS-to-CSS Framework (v3.0 — Apple Skeuomorphic Minimalism)
+# xyzCupertinoUI
 
-A zero-runtime-dependency, fluid **SCSS-to-CSS** framework built on **ITCSS + 7-1 Hybrid** architecture and bound by the **4 Laws of the XYZ Labs SCSS Standard**.
+A portable, zero-dependency, Cupertino-inspired **SCSS-to-CSS** frontend framework built on an **ITCSS + 7-1** architecture.
 
-## Included Working Pages (Open Offline Immediately)
+- **Zero runtime or bundler dependencies** — works in plain HTML, static site generators, server-rendered templates (Go, Python, Rails, PHP, Rust), HTMX, or any JS UI library.
+- **Decoupled, copy-and-paste components** — every component partial is self-contained with zero cross-component selectors and compiles to its own standalone CSS file under `dist/components/`.
+- **No Node.js required** — pre-compiled CSS ships in `dist/`; recompile anytime using standalone [Dart Sass](https://sass-lang.com/install).
 
-- `index.html` — Minimal lead-gen landing site with interactive Shift Switch, Docker Sovereign Pod diagram (`$5-VPS` class specs), 2-tier CAD pricing, and 2-step Pod Launch modal (`merchant.yaml` + `docker-compose.yml` preview + Wax Seal).
-- `ecosystem.html` — Working 6-card interactive Ecosystem Preview (`/live`, `/deck`, `XYZ Pulse` 70/30 sonar radar, `The Weekend Pulse`, `Docker Sovereign Pod`, and `60-Sec Leak Scorecard`) synced in real time.
-- `components.html` — Complete Sample List / Living Style Guide documenting every token, fluid `clamp()` scale, LED jewel beacon, button + `data-state` FSM, form/switch, commerce module, print QR tent, layout object, disclosure, and trade theme.
+---
 
-## Folder Structure (ITCSS Specificity Funnel)
+## Quick Start
 
-- `scss/01-settings/` — **Output-free** `!default` Sass maps (colors, radii, fluid type, spacing, breakpoints, z-index).
-- `scss/02-tools/` — **Output-free** getters, mixins, and `@error` validation guards.
-- `scss/03-generic/` — Box-sizing & minimal reset.
-- `scss/04-elements/` — Single one-way `:root` CSS custom-property bridge + bare HTML typography & media defaults.
-- `scss/05-objects/` — Unstyled OOCSS layout primitives (`.o-container`, `.o-split-rail`, `.o-grid-*`, `.o-bento`, `.o-stack`).
-- `scss/06-components/` — Explicit BEM components (zero `&__`/`&--` concatenation, zero `@extend`, explicit `data-state` attributes).
-- `scss/themes/` — Trade presets (`bakery`, `food-truck`, `cafe`, `barber`, `gig-pro`).
-- `scss/07-utilities/` — Accessibility & high-specificity utilities (`.sr-only`, `.skip-to-content`, `.u-num`, `.u-mono`).
-- `dist/` — Pre-compiled `xyz-signal.css` (~27 KB expanded), `xyz-signal.min.css` (~22 KB minified), and `xyz-styleguide.css`.
-- `js/xyz-ui.js` — Zero-dependency vanilla JS progressive enhancement (persisted toggles, sound, QR SVG, contrast math).
+### 1. Drop in the full stylesheet (fastest)
 
-## Build & Verify Commands (Dart Sass)
-
-```bash
-# Run 4-Law compliance linter
-python3 scripts/check-laws.py
-
-# Compile via npm (requires Node + Dart Sass)
-npm install
-npm run build
-npm run watch
-
-# Or via just
-just build
-just release   # atomic SHA-256 release pointer rotation (dist/current)
+```html
+<html lang="en" data-corners="app" data-relief="tactile" data-surface="light" data-theme="blue">
+<head>
+  <link rel="stylesheet" href="dist/xyz-cupertino.min.css">
+</head>
+<body>
+  <button class="c-btn c-btn-accent">Action</button>
+  <!-- Optional progressive enhancement (preferences, modals, toasts) -->
+  <script src="js/xyz-cupertino.js"></script>
+</body>
+</html>
 ```
 
-*(Note: Pre-compiled `dist/*.css` files were generated directly from `scss/` during packaging so all HTML pages work offline immediately without installing Node first. Running `sass scss/main.scss dist/xyz-signal.css` locally produces the canonical Dart Sass output.)*
+### 2. Cherry-pick only the components you need (most portable)
 
-## Go Binary Embedding (`//go:embed`)
+Copy `dist/xyz-tokens.css` and only the component files you want from `dist/components/` into any project:
 
-Copy `dist/xyz-signal.min.css` and `js/xyz-ui.js` into your Sovereign Pod Go repo's `internal/gateway/public/` directory and embed them with `//go:embed` inside your single static `CGO_ENABLED=0` binary for Docker deployment (`1 vCPU / 512MB–1GB RAM`, `SQLite WAL`, `Caddy TLS`, `Litestream`).
-# xyzCupertinoUI
+```html
+<link rel="stylesheet" href="dist/xyz-tokens.css">
+<link rel="stylesheet" href="dist/components/surface.css">
+<link rel="stylesheet" href="dist/components/buttons.css">
+<link rel="stylesheet" href="dist/components/modal.css">
+```
+
+Each component also includes safe CSS variable fallbacks, so even a single file from `dist/components/` renders cleanly on its own.
+
+### 3. Import directly in Sass (`@use`)
+
+```scss
+// Override !default tokens before loading the framework
+@use "scss/01-settings" with (
+  $brand-defaults: (
+    "accent": #0f766e,
+    "accent-ink": #ffffff,
+    "accent-dark": #09504a
+  )
+);
+
+// Load only the layers & components you need
+@use "scss/tokens";
+@use "scss/06-components/surface";
+@use "scss/06-components/buttons";
+```
+
+### 4. Optional Modular JavaScript (ES Modules or Classic Script)
+
+Use the all-in-one classic script (`js/xyz-cupertino.js`), or import individual browser-native ES modules from `js/modules/` with no bundler:
+
+```html
+<script type="module">
+  import { initPreferences } from './js/modules/preferences.js';
+  import { initModals } from './js/modules/modal.js';
+  import { toast } from './js/modules/toast.js';
+
+  initPreferences();
+  initModals();
+  toast('Ready');
+</script>
+```
+
+---
+
+## Live Preview Pages (Open Offline Immediately)
+
+- [`index.html`](index.html) — Interactive Component Showcase & token reference.
+- [`app-shell.html`](app-shell.html) — Responsive sidebar, inspector, and mobile bottom-nav starter layout.
+
+---
+
+## Global Appearance Attributes
+
+Set any combination of these attributes on `<html>` (or scope them to a container):
+
+| Attribute | Values | Default |
+| --- | --- | --- |
+| `data-corners` | `app`, `catalina` | `app` |
+| `data-relief` | `tactile`, `crisp` | `tactile` |
+| `data-surface` | `light`, `operator` | `light` |
+| `data-density` | `compact`, `standard`, `touch` | `standard` |
+| `data-theme` | `blue`, `teal`, `cyan`, `forest`, `amber`, `orange`, `crimson`, `plum` | `blue` |
+
+---
+
+## Decoupled Component Inventory
+
+Every component in `scss/06-components/` has zero cross-component dependencies and outputs a matching standalone file in `dist/components/`:
+
+| Component | Standalone CSS | Key Classes |
+| --- | --- | --- |
+| Alerts | `dist/components/alerts.css` | `.c-alert`, `.c-alert-ok`, `.c-alert-warn`, `.c-alert-err` |
+| Beacons | `dist/components/beacons.css` | `.c-beacon`, `.c-led-socket`, `.c-led-jewel`, `.c-led-ok` / `warn` / `info` / `danger` / `idle` |
+| Brand | `dist/components/brand.css` | `.c-logo-box`, `.c-logo-box-sm` |
+| Buttons | `dist/components/buttons.css` | `.c-btn`, `.c-btn-accent` / `green` / `amber` / `danger` / `ghost` / `sm` / `lg`, `[data-state]` |
+| Chips & Swatches | `dist/components/chips.css` | `.c-chip`, `.c-swatch` |
+| Disclosure | `dist/components/disclosure.css` | `.c-faq` (`<details>` / `<summary>`) |
+| Empty State | `dist/components/empty-state.css` | `.c-empty` |
+| Forms | `dist/components/forms.css` | `.c-field`, `.c-label`, `.c-input`, `.c-hint`, `.c-hint-err`, `[data-state]` |
+| Key-Value | `dist/components/keyvalue.css` | `.c-kv-row`, `.c-kv-key`, `.c-kv-val` |
+| KPI & Stats | `dist/components/kpi.css` | `.c-kpi-val`, `.c-kpi-delta`, `.c-stat-box`, `.c-stat-val` |
+| Modal | `dist/components/modal.css` | `.c-modal-backdrop`, `.c-modal-sheet` |
+| Navigation | `dist/components/navigation.css` | `.c-glass-bar`, `.c-nav-link`, `.c-footer` |
+| Progress | `dist/components/progress.css` | `.c-trough`, `.c-trough-fill`, `.c-trough-fill-amber`, `.c-trough-fill-accent` |
+| Segmented | `dist/components/segmented.css` | `.c-seg`, `.c-seg-btn` |
+| Surface | `dist/components/surface.css` | `.c-card`, `.c-card-lg`, `.c-card-operator`, `.c-well`, `.c-eyebrow` |
+| Switch | `dist/components/switch.css` | `.c-switch`, `.c-switch-input`, `.c-switch-track`, `.c-switch-knob` |
+| Table | `dist/components/table.css` | `.c-table-wrap`, `.c-table` |
+| Tags | `dist/components/tags.css` | `.c-tag`, `.c-tag-accent`, `.c-tag-ok`, `.c-tag-warn`, `.c-tag-err` |
+| Toast | `dist/components/toast.css` | `.c-toast` |
+| Toolbar | `dist/components/toolbar.css` | `.c-toolbar` |
+
+---
+
+## Architecture (ITCSS 7-1)
+
+- `scss/01-settings/` — **Output-free** `!default` Sass maps (colors, radii, fluid typography, spacing, breakpoints, z-index).
+- `scss/02-tools/` — **Output-free** getters, mixins, and `@error` validation guards.
+- `scss/03-generic/` — Box-sizing and minimal base reset.
+- `scss/04-elements/` — Single one-way `:root` CSS custom-property bridge (`_root.scss`) + bare HTML typography and media defaults.
+- `scss/05-objects/` — Unstyled layout primitives (`.o-container*`, `.o-grid-*`, `.o-bento`, `.o-stack*`, `.o-app-shell`).
+- `scss/06-components/` — 20 decoupled BEM components (zero `&__`/`&--` concatenation, zero `@extend`, zero cross-component imports).
+- `scss/themes/` — 8 standalone accent color themes (`blue`, `teal`, `cyan`, `forest`, `amber`, `orange`, `crimson`, `plum`).
+- `scss/07-utilities/` — Accessibility, typography, and visibility utilities (`.sr-only`, `.skip-to-content`, `.u-num`, `.u-mono`).
+
+---
+
+## Building & Checking (Standalone Dart Sass + Python 3)
+
+No Node.js toolchain is required. Install standalone [Dart Sass](https://sass-lang.com/install) (`sass` on your `PATH`, or pass `SASS_BIN=/path/to/sass`):
+
+```bash
+# Run 4-Law & component-decoupling compliance checks
+python3 scripts/check-laws.py
+
+# Compile full bundle, modular layers, 20 standalone components, and 8 themes
+bash scripts/build.sh
+
+# Optional: using just
+just check
+just build
+just serve
+```

@@ -1,0 +1,7 @@
+// scss/base.scss — Standalone tokens + reset + bare HTML element defaults
+
+@use "03-generic/box-sizing";
+@use "03-generic/reset";
+@use "04-elements/root";
+@use "04-elements/typography";
+@use "04-elements/media";

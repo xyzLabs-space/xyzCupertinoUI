@@ -18,8 +18,8 @@
   @return guard.assert-key(cfg.$radii-app, $key, "$radii-app");
 }
 
-@function beacon($key) {
-  @return guard.assert-key(cfg.$beacons, $key, "$beacons");
+@function status($key) {
+  @return guard.assert-key(cfg.$status-colors, $key, "$status-colors");
 }
 
 @function bp($key) {

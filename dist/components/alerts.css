@@ -1,0 +1,26 @@
+.c-alert {
+  border-radius: var(--r-tile, 12px);
+  padding: 11px 13px;
+  border: 1px solid var(--line, rgba(17, 18, 20, 0.13));
+  background: var(--well-bg, #ebeae4);
+  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.c-alert-ok {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.11);
+}
+
+.c-alert-warn {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.c-alert-err {
+  border-color: rgba(244, 63, 94, 0.45);
+  background: rgba(244, 63, 94, 0.11);
+}

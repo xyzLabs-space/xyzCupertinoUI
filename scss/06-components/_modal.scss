@@ -1,0 +1,27 @@
+// 06-components/_modal.scss
+// Standalone modal top-sheet overlay component.
+@use "../02-tools" as tools;
+
+.c-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: tools.z("sheet");
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 14px;
+  overflow-y: auto;
+}
+
+.c-modal-backdrop[hidden] {
+  display: none;
+}
+
+.c-modal-sheet {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 24px;
+}

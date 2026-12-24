@@ -1,0 +1,42 @@
+// 06-components/_tags.scss
+// Standalone pill badge / tag component.
+
+.c-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: var(--r-pill, 999px);
+  border: 1px solid var(--line, rgba(17, 18, 20, 0.13));
+  background: var(--well-bg, #ebeae4);
+  color: var(--muted, #505158);
+  white-space: nowrap;
+}
+
+.c-tag-accent {
+  background: var(--accent, #1d4ed8);
+  color: var(--accent-ink, #ffffff);
+  border-color: var(--accent-dark, #153a9e);
+}
+
+.c-tag-ok {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--ok-ink, #047857);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.c-tag-warn {
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--warn-ink, #92400e);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.c-tag-err {
+  background: rgba(244, 63, 94, 0.15);
+  color: var(--err-ink, #9f1239);
+  border-color: rgba(244, 63, 94, 0.35);
+}

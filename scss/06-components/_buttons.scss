@@ -1,4 +1,5 @@
 // 06-components/_buttons.scss
+// Standalone tactile button component with explicit data-state FSM styling.
 @use "../02-tools" as tools;
 
 .c-btn {
@@ -7,18 +8,18 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: var(--tap-public);
+  min-height: var(--tap-min, 44px);
   padding: 10px 16px;
-  border-radius: var(--r-btn);
-  border: var(--border-w) solid var(--line);
-  background: var(--btn-bg);
-  color: var(--ink);
+  border-radius: var(--r-btn, 10px);
+  border: var(--border-w, 1px) solid var(--line, rgba(17, 18, 20, 0.13));
+  background: var(--btn-bg, linear-gradient(180deg, #ffffff 0%, #eaeae5 100%));
+  color: var(--ink, #111214);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.15;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: var(--btn-shadow);
+  box-shadow: var(--btn-shadow, 0 3px 0 rgba(0, 0, 0, 0.14), 0 4px 10px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95));
   transition: transform 90ms ease, box-shadow 90ms ease, opacity 120ms ease;
 }
 
@@ -42,10 +43,10 @@
 }
 
 .c-btn-accent {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, #ffffff 12%) 0%, var(--accent) 100%);
-  color: var(--accent-ink);
-  border-color: var(--accent-dark);
-  box-shadow: 0 3px 0 var(--accent-dark), 0 6px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent, #1d4ed8) 88%, #ffffff 12%) 0%, var(--accent, #1d4ed8) 100%);
+  color: var(--accent-ink, #ffffff);
+  border-color: var(--accent-dark, #153a9e);
+  box-shadow: 0 3px 0 var(--accent-dark, #153a9e), 0 6px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.34);
 }
 
 .c-btn-green {
@@ -72,7 +73,7 @@
 .c-btn-ghost {
   background: transparent;
   box-shadow: none;
-  border-color: var(--line);
+  border-color: var(--line, rgba(17, 18, 20, 0.13));
 }
 
 .c-btn-sm {
@@ -81,8 +82,9 @@
   font-size: 12.5px;
 }
 
+.c-btn-lg,
 .c-btn-deck {
-  min-height: var(--tap-deck);
+  min-height: var(--tap-lg, 64px);
   width: 100%;
   flex-direction: column;
   gap: 3px;

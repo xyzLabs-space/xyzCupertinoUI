@@ -1,0 +1,7 @@
+.c-empty {
+  text-align: center;
+  padding: var(--sp-6, 32px) var(--sp-4, 16px);
+  border: 1px dashed var(--line-strong, #111214);
+  border-radius: var(--r-card, 16px);
+  background: var(--well-bg, #ebeae4);
+}

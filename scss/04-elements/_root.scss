@@ -31,8 +31,8 @@
   --sp-fluid: #{map.get(cfg.$space-scale, "fluid")};
   --sp-fluid-lg: #{map.get(cfg.$space-scale, "fluid-lg")};
 
-  --tap-public: #{cfg.$tap-public};
-  --tap-deck: #{cfg.$tap-deck};
+  --tap-min: #{cfg.$tap-default};
+  --tap-lg: #{cfg.$tap-large};
 
   --r-card: #{map.get(cfg.$radii-app, "card")};
   --r-tile: #{map.get(cfg.$radii-app, "tile")};
@@ -41,15 +41,15 @@
   --r-bezel: #{map.get(cfg.$radii-app, "bezel")};
   --r-pill: #{map.get(cfg.$radii-app, "pill")};
 
-  --c-open: #{map.get(cfg.$beacons, "open")};
-  --c-open-dark: #{map.get(cfg.$beacons, "open-dark")};
-  --c-flash: #{map.get(cfg.$beacons, "flash")};
-  --c-flash-dark: #{map.get(cfg.$beacons, "flash-dark")};
-  --c-slot: #{map.get(cfg.$beacons, "slot")};
-  --c-slot-dark: #{map.get(cfg.$beacons, "slot-dark")};
-  --c-scarcity: #{map.get(cfg.$beacons, "scarcity")};
-  --c-scarcity-dark: #{map.get(cfg.$beacons, "scarcity-dark")};
-  --c-standby: #{map.get(cfg.$beacons, "standby")};
+  --c-ok: #{map.get(cfg.$status-colors, "ok")};
+  --c-ok-dark: #{map.get(cfg.$status-colors, "ok-dark")};
+  --c-warn: #{map.get(cfg.$status-colors, "warn")};
+  --c-warn-dark: #{map.get(cfg.$status-colors, "warn-dark")};
+  --c-info: #{map.get(cfg.$status-colors, "info")};
+  --c-info-dark: #{map.get(cfg.$status-colors, "info-dark")};
+  --c-danger: #{map.get(cfg.$status-colors, "danger")};
+  --c-danger-dark: #{map.get(cfg.$status-colors, "danger-dark")};
+  --c-idle: #{map.get(cfg.$status-colors, "idle")};
 
   --accent: #{map.get(cfg.$brand-defaults, "accent")};
   --accent-ink: #{map.get(cfg.$brand-defaults, "accent-ink")};
@@ -65,6 +65,11 @@
   --muted: #{map.get(cfg.$surface-light, "muted")};
   --line: #{map.get(cfg.$surface-light, "line")};
   --line-strong: #{map.get(cfg.$surface-light, "line-strong")};
+  --beacon-bg: #{map.get(cfg.$surface-light, "beacon-bg")};
+  --beacon-shadow: #{map.get(cfg.$surface-light, "beacon-shadow")};
+  --ok-ink: #{map.get(cfg.$surface-light, "ok-ink")};
+  --warn-ink: #{map.get(cfg.$surface-light, "warn-ink")};
+  --err-ink: #{map.get(cfg.$surface-light, "err-ink")};
   --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 1px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --well-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.11), inset 0 0 0 1px rgba(0, 0, 0, 0.06);
   --btn-bg: linear-gradient(180deg, #ffffff 0%, #eaeae5 100%);
@@ -91,6 +96,11 @@
   --muted: #{map.get(cfg.$surface-operator, "muted")};
   --line: #{map.get(cfg.$surface-operator, "line")};
   --line-strong: #{map.get(cfg.$surface-operator, "line-strong")};
+  --beacon-bg: #{map.get(cfg.$surface-operator, "beacon-bg")};
+  --beacon-shadow: #{map.get(cfg.$surface-operator, "beacon-shadow")};
+  --ok-ink: #{map.get(cfg.$surface-operator, "ok-ink")};
+  --warn-ink: #{map.get(cfg.$surface-operator, "warn-ink")};
+  --err-ink: #{map.get(cfg.$surface-operator, "err-ink")};
   --card-shadow: 0 5px 14px rgba(0, 0, 0, 0.45), 0 1px 1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.11);
   --well-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.68), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
   --btn-bg: linear-gradient(180deg, #323640 0%, #242831 100%);
@@ -107,30 +117,32 @@
   --line: var(--line-strong);
 }
 
+[data-density="compact"] {
+  --sp-4: 10px;
+  --sp-3: 8px;
+  --tap-min: 34px;
+  --fs-base: clamp(0.8125rem, 0.79rem + 0.12vw, 0.875rem);
+}
+
+[data-density="standard"] {
+  --sp-4: 14px;
+  --sp-3: 12px;
+  --tap-min: 44px;
+  --fs-base: clamp(0.9375rem, 0.90rem + 0.22vw, 1.03125rem);
+}
+
+[data-density="touch"] {
+  --sp-4: 18px;
+  --sp-3: 14px;
+  --tap-min: 54px;
+  --tap-lg: 72px;
+  --fs-base: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-[data-density="compact"] {
-  --sp-4: 10px;
-  --sp-3: 8px;
-  --tap-public: 34px;
-  --fs-base: clamp(0.8125rem, 0.79rem + 0.12vw, 0.875rem);
-}
-[data-density="standard"] {
-  --sp-4: 14px;
-  --sp-3: 12px;
-  --tap-public: 44px;
-  --fs-base: clamp(0.9375rem, 0.90rem + 0.22vw, 1.03125rem);
-}
-[data-density="touch"] {
-  --sp-4: 18px;
-  --sp-3: 14px;
-  --tap-public: 54px;
-  --tap-deck: 72px;
-  --fs-base: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
 }

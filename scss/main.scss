@@ -1,15 +1,15 @@
-// scss/main.scss — XYZ Signal SCSS-to-CSS Framework (v3.0 Apple Skeuomorphic)
+// scss/main.scss — xyzCupertinoUI Full Framework Bundle
 // Strictly ordered ITCSS specificity funnel (Law 2).
 // 01-settings & 02-tools emit 0 bytes alone (Law 1).
 
 @use "01-settings" as cfg;
 @use "02-tools" as tools;
 
-
 @use "03-generic/box-sizing";
 @use "03-generic/reset";
 
 @use "04-elements/root";
+@use "04-elements/typography";
 @use "04-elements/media";
 
 @use "05-objects/container";
@@ -17,26 +17,29 @@
 @use "05-objects/stack";
 @use "05-objects/app-shell";
 
-@use "06-components/surface";
-@use "06-components/buttons";
+@use "06-components/alerts";
 @use "06-components/beacons";
-@use "06-components/forms";
-@use "06-components/feedback";
-@use "06-components/commerce";
+@use "06-components/brand";
+@use "06-components/buttons";
+@use "06-components/chips";
 @use "06-components/disclosure";
-@use "06-components/radar";
-@use "06-components/diagram";
-@use "06-components/toolbar";
-@use "06-components/keyvalue";
 @use "06-components/empty-state";
+@use "06-components/forms";
+@use "06-components/keyvalue";
 @use "06-components/kpi";
+@use "06-components/modal";
+@use "06-components/navigation";
+@use "06-components/progress";
+@use "06-components/segmented";
+@use "06-components/surface";
+@use "06-components/switch";
+@use "06-components/table";
+@use "06-components/tags";
+@use "06-components/toast";
+@use "06-components/toolbar";
 
-@use "themes/bakery";
-@use "themes/food-truck";
-@use "themes/cafe";
-@use "themes/barber";
-@use "themes/gig-pro";
+@use "themes";
 
 @use "07-utilities/accessibility";
-@use "07-utilities/typography";
+@use "07-utilities/typography" as util-typography;
 @use "07-utilities/visibility";

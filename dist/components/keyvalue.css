@@ -1,0 +1,25 @@
+.c-kv-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3, 12px);
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line, rgba(17, 18, 20, 0.13));
+  font-size: var(--fs-sm, 0.875rem);
+}
+
+.c-kv-row:last-child {
+  border-bottom: 0;
+}
+
+.c-kv-key {
+  color: var(--muted, #505158);
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-xs, 0.75rem);
+}
+
+.c-kv-val {
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+  text-align: right;
+}

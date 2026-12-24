@@ -1,0 +1,37 @@
+// 06-components/_table.scss
+// Standalone responsive data table component.
+
+.c-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--r-card, 16px);
+  border: var(--border-w, 1px) solid var(--line, rgba(17, 18, 20, 0.13));
+  background: var(--card-bg, #ffffff);
+  box-shadow: var(--card-shadow, 0 2px 6px rgba(0, 0, 0, 0.07));
+}
+
+.c-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.c-table th,
+.c-table td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line, rgba(17, 18, 20, 0.13));
+  vertical-align: top;
+}
+
+.c-table th {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: var(--tracking-caps, 0.06em);
+  text-transform: uppercase;
+  color: var(--muted, #505158);
+  background: var(--well-bg, #ebeae4);
+}
+
+.c-table tr:last-child td {
+  border-bottom: 0;
+}

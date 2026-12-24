@@ -16,9 +16,9 @@
   padding-inline: var(--sp-fluid-sm);
 }
 
-.o-pod-shell {
+.o-container-sm {
   width: 100%;
-  max-width: cfg.$container-pod;
+  max-width: cfg.$container-sm;
   margin-inline: auto;
   padding: var(--sp-4);
   display: grid;

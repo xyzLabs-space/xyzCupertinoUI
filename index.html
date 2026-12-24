@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-corners="app" data-relief="tactile" data-surface="light">
+<html lang="en" data-corners="app" data-relief="tactile" data-surface="light" data-density="standard" data-theme="blue">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XYZ Labs — Frictionless Software, Design &amp; Automation</title>
-<link rel="stylesheet" href="dist/xyz-signal.css">
+<title>xyzCupertinoUI — Component Showcase &amp; Reference</title>
+<link rel="stylesheet" href="dist/xyz-cupertino.css">
+<link rel="stylesheet" href="dist/xyz-styleguide.css">
 </head>
 <body>
 <a class="skip-to-content" href="#main">Skip to content</a>
@@ -16,12 +17,11 @@
         <span class="c-logo-box c-logo-box-sm" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
         </span>
-        <strong style="font-size:14.5px;letter-spacing:-0.02em;">XYZ Labs</strong>
+        <strong style="font-size:14.5px;letter-spacing:-0.02em;">xyzCupertinoUI</strong>
       </a>
       <nav class="o-cluster" style="gap:4px;" aria-label="Primary">
-      <a class="c-nav-link" href="index.html" aria-current="page">Landing</a>
-      <a class="c-nav-link" href="ecosystem.html">Ecosystem</a>
-      <a class="c-nav-link" href="components.html">Sample List</a>
+        <a class="c-nav-link" href="index.html" aria-current="page">Components</a>
+        <a class="c-nav-link" href="app-shell.html">App Shell Starter</a>
       </nav>
     </div>
     <div class="o-cluster" style="gap:6px;">
@@ -37,414 +37,430 @@
         <button type="button" class="c-seg-btn" data-set-surface="light" aria-pressed="true">Light</button>
         <button type="button" class="c-seg-btn" data-set-surface="operator" aria-pressed="false">Dark</button>
       </div>
-      <button type="button" class="c-btn c-btn-accent c-btn-sm" id="openLaunchModal">Launch Pod</button>
+      <div class="c-seg" role="group" aria-label="Density">
+        <button type="button" class="c-seg-btn" data-set-density="compact" aria-pressed="false">Compact</button>
+        <button type="button" class="c-seg-btn" data-set-density="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="c-seg-btn" data-set-density="touch" aria-pressed="false">Touch</button>
+      </div>
+      <button type="button" class="c-btn c-btn-sm" data-toggle-sound aria-pressed="false">Sound: Off</button>
+      <button type="button" class="c-btn c-btn-accent c-btn-sm" id="copyTokensBtn">Copy :root CSS</button>
     </div>
   </div>
 </header>
 
-<main id="main">
-  <section class="o-section">
-    <div class="o-container o-hero-grid">
-      <div class="o-stack">
-        <div>
-          <span class="c-beacon">
-            <span class="c-led-socket"><span class="c-led-jewel c-led-open"></span></span>
-            <span>(●) Vancouver · Docker Sovereign Pods</span>
-          </span>
-        </div>
-        <h1>Frictionless software, design &amp; automation.</h1>
-        <p class="u-muted" style="font-size:var(--fs-lg);max-width:52ch;">
-          One quiet, isolated Docker pod on $5-VPS-class specs for your cafe, bakery, food truck, or mobile trade—turning one tap into live local search, instant holds, and repeat walk-ins.
-        </p>
-        <div class="o-cluster" style="margin-top:4px;">
-          <button type="button" class="c-btn c-btn-accent" id="heroLaunchBtn">Launch a Sovereign Pod</button>
-          <a class="c-btn" href="ecosystem.html">Explore Ecosystem →</a>
-        </div>
-        <div class="u-fs-xs u-muted">No bloated platforms · Zero register cut · You own your list</div>
+<main id="main" class="o-section-tight">
+  <div class="o-container o-stack-lg">
+    <div class="o-stack-sm">
+      <span class="c-eyebrow">Portable CSS &amp; SCSS UI Framework · ITCSS 7-1 · Zero Runtime Dependencies</span>
+      <h1>Component Reference</h1>
+      <p class="u-muted u-fs-sm">
+        Use the full stylesheet (<code>dist/xyz-cupertino.min.css</code>) or cherry-pick any decoupled component from <code>dist/components/</code> with <code>dist/xyz-tokens.css</code>.
+      </p>
+      <div class="sg-toc">
+        <a class="c-chip" href="#tokens">1. Tokens</a>
+        <a class="c-chip" href="#surfaces">2. Surfaces</a>
+        <a class="c-chip" href="#buttons">3. Buttons &amp; FSM</a>
+        <a class="c-chip" href="#beacons">4. Beacons &amp; Tags</a>
+        <a class="c-chip" href="#forms">5. Forms &amp; Controls</a>
+        <a class="c-chip" href="#feedback">6. Feedback</a>
+        <a class="c-chip" href="#data">7. Data &amp; Tables</a>
+        <a class="c-chip" href="#disclosure">8. Disclosure &amp; Modal</a>
+        <a class="c-chip" href="#layout">9. Layout Objects</a>
+        <a class="c-chip" href="#themes">10. Accent Themes</a>
       </div>
+    </div>
 
-      <aside class="c-card-operator o-stack" aria-label="Interactive pod shift switch">
-        <div class="o-between">
-          <div id="heroBeacon"><span class="c-beacon"><span class="c-led-socket"><span class="c-led-jewel c-led-flash"></span></span><span>(!) FRESH DROP</span></span></div>
-          <span class="c-tag u-num" id="heroMeta">90m lease · 1 pod</span>
+    <section id="tokens" class="c-card sg-section o-stack">
+      <div class="o-between" style="flex-wrap:wrap;gap:8px;">
+        <h2>1. Tokens &amp; Fluid Typography</h2>
+        <span class="c-tag">dist/xyz-tokens.css</span>
+      </div>
+      <div class="o-grid-2-md" style="display:grid;gap:var(--sp-4);">
+        <div class="c-well o-stack-sm">
+          <h1>Hero clamp()</h1>
+          <h2>Heading XL</h2>
+          <h3>Heading LG</h3>
+          <p class="u-measure">Body prose measure is bounded around 65ch for comfortable reading across phones and desktop viewports.</p>
+          <div class="u-num u-strong">Tabular nums: $1,248.50 · 04:12 · 98.4%</div>
+          <div class="u-mono u-fs-xs u-muted">Monospace: --r-card · data-corners · dist/components/</div>
         </div>
         <div class="c-well">
-          <div class="u-fs-xs u-muted u-strong" style="text-transform:uppercase;letter-spacing:0.05em;">Live storefront mirror (/live)</div>
-          <div style="font-weight:700;margin-top:4px;" id="heroHeadline">Rise &amp; Crumb · Warm sourdough out now</div>
-          <div class="u-fs-xs u-muted u-num" id="heroSub" style="margin-top:2px;">Country Sourdough: 6 left · JSON-LD synced</div>
+          <div class="sg-token-row"><span><code>--c-ok</code></span><span class="o-row"><span class="sg-color-chip" style="background:var(--c-ok);"></span><code>#10b981</code></span></div>
+          <div class="sg-token-row"><span><code>--c-warn</code></span><span class="o-row"><span class="sg-color-chip" style="background:var(--c-warn);"></span><code>#f59e0b</code></span></div>
+          <div class="sg-token-row"><span><code>--c-info</code></span><span class="o-row"><span class="sg-color-chip" style="background:var(--c-info);"></span><code>#06b6d4</code></span></div>
+          <div class="sg-token-row"><span><code>--c-danger</code></span><span class="o-row"><span class="sg-color-chip" style="background:var(--c-danger);"></span><code>#f43f5e</code></span></div>
+          <div class="sg-token-row"><span><code>--c-idle</code></span><span class="o-row"><span class="sg-color-chip" style="background:var(--c-idle);"></span><code>#6b7280</code></span></div>
+          <div class="sg-token-row"><span><code>--accent</code></span><span class="o-row"><span class="sg-color-chip" style="background:var(--accent);"></span><span class="c-tag c-tag-ok u-num" id="sgWcag">WCAG</span></span></div>
         </div>
-        <div id="heroUndoSlot" hidden class="c-well o-stack-sm">
-          <div class="o-between">
-            <strong style="font-size:12.5px;color:#fcd34d;" id="heroUndoLabel">Sending in 5s…</strong>
-            <button type="button" class="c-btn c-btn-amber c-btn-sm" id="heroUndoCancel">Tap to Undo</button>
-          </div>
-          <div class="c-trough"><div class="c-trough-fill c-trough-fill-amber" id="heroUndoBar" style="width:100%;"></div></div>
-        </div>
-        <button type="button" class="c-btn c-btn-green c-btn-deck" id="heroOpenBtn">
-          <span>OPEN STORE</span>
-          <span class="u-fs-xs" style="opacity:0.8;">1 tap · 5s undo ring</span>
-        </button>
-        <div class="o-grid-2">
-          <button type="button" class="c-btn c-btn-amber c-btn-sm" id="heroFlashBtn" style="min-height:46px;">FLASH DROP</button>
-          <button type="button" class="c-btn c-btn-sm" id="hero86Btn" style="min-height:46px;">Toggle 86</button>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="o-section-tight">
-    <div class="o-container o-stack-lg">
-      <div class="o-stack-sm">
-        <span class="c-eyebrow">What You Actually Get</span>
-        <h2>Built around revenue, not retainer buzzwords.</h2>
       </div>
-      <div class="o-grid-3-md" style="display:grid;gap:var(--sp-4);">
-        <article class="c-card o-stack-sm">
-          <span class="c-tag c-tag-ok" style="align-self:flex-start;">Acquire &amp; Retain</span>
-          <h3>Local Discovery &amp; Repeat Visits</h3>
-          <p class="u-muted u-fs-sm">Live <code>JSON-LD</code> schema, dietary menu tags, Apple Business &amp; GBP sync, compliant reviews, and private SMS drop lists.</p>
-        </article>
-        <article class="c-card o-stack-sm">
-          <span class="c-tag c-tag-warn" style="align-self:flex-start;">Run &amp; Respond</span>
-          <h3>Shift &amp; Lead-Rescue Engine</h3>
-          <p class="u-muted u-fs-sm">One-tap <code>OPEN</code>, <code>86</code>, and <code>FLASH</code> switches, missed-call text-back, catering SMS lead routing, and <code>WORK</code> proof photos.</p>
-        </article>
-        <article class="c-card o-stack-sm">
-          <span class="c-tag c-tag-accent" style="align-self:flex-start;">Convert &amp; Control</span>
-          <h3>Direct-Booking Surfaces</h3>
-          <p class="u-muted u-fs-sm">Sub-second <code>/live</code> status pages, <code>/join</code> QR opt-ins, 30-min hold passes, and zero delivery-app commission.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="o-section-tight">
-    <div class="o-container o-stack">
+    <section id="surfaces" class="c-card sg-section o-stack">
       <div class="o-between" style="flex-wrap:wrap;gap:8px;">
-        <div class="o-stack-sm">
-          <span class="c-eyebrow">Data Custody &amp; Isolation</span>
-          <h2>One Docker pod per shop. ~$5-VPS class specs.</h2>
+        <h2>2. Surfaces, Wells, Brand &amp; Toolbar</h2>
+        <span class="c-tag">surface.css · brand.css · toolbar.css</span>
+      </div>
+      <div class="o-grid-2-md" style="display:grid;gap:var(--sp-4);">
+        <div class="c-well o-stack-sm">
+          <span class="c-eyebrow">Recessed Well (.c-well)</span>
+          <div class="o-row">
+            <span class="c-logo-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/></svg>
+            </span>
+            <div>
+              <strong>Brand Icon Container</strong>
+              <div class="u-fs-xs u-muted"><code>.c-logo-box</code> &amp; <code>.c-logo-box-sm</code></div>
+            </div>
+          </div>
         </div>
-        <span class="c-tag">1 vCPU · 512MB–1GB RAM · SQLite WAL</span>
+        <div class="c-card-operator o-stack-sm">
+          <div class="o-between">
+            <span class="c-eyebrow">Scoped Dark Surface (.c-card-operator)</span>
+            <span class="c-tag c-tag-ok">Auto Contrast</span>
+          </div>
+          <p class="u-fs-sm u-muted">Child components inherit surface custom properties with zero cross-component CSS selectors.</p>
+        </div>
       </div>
-      <div class="c-arch-box">
-        <svg viewBox="0 0 880 112" width="100%" style="min-width:620px;" role="img" aria-label="Docker Sovereign Pod architecture flow">
-          <g font-family="-apple-system, system-ui, sans-serif" font-size="12" font-weight="700">
-            <rect x="6" y="18" width="144" height="76" rx="10" fill="var(--card-solid)" stroke="var(--line-strong)" stroke-width="1.5"/>
-            <text x="78" y="49" text-anchor="middle" fill="var(--ink)">Shop Phone / QR</text>
-            <text x="78" y="69" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)">/live · /join · /deck</text>
-            <path d="M150 56h34" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 3"/>
-            <polygon points="184,51 194,56 184,61" fill="var(--accent)"/>
-            <rect x="196" y="18" width="136" height="76" rx="10" fill="var(--card-solid)" stroke="var(--line-strong)" stroke-width="1.5"/>
-            <text x="264" y="49" text-anchor="middle" fill="var(--ink)">Caddy TLS Edge</text>
-            <text x="264" y="69" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)">On-demand HTTPS</text>
-            <path d="M332 56h34" stroke="var(--accent)" stroke-width="2.5"/>
-            <polygon points="366,51 376,56 366,61" fill="var(--accent)"/>
-            <rect x="378" y="8" width="286" height="96" rx="12" fill="rgba(16,185,129,0.10)" stroke="#10b981" stroke-width="2"/>
-            <text x="521" y="29" text-anchor="middle" font-size="10.5" fill="#047857" letter-spacing="0.06em">ISOLATED DOCKER POD</text>
-            <rect x="394" y="38" width="120" height="52" rx="8" fill="var(--card-solid)" stroke="var(--line)" stroke-width="1.5"/>
-            <text x="454" y="60" text-anchor="middle" fill="var(--ink)">Go Binary</text>
-            <text x="454" y="76" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">//go:embed UI</text>
-            <rect x="528" y="38" width="120" height="52" rx="8" fill="var(--card-solid)" stroke="var(--line)" stroke-width="1.5"/>
-            <text x="588" y="60" text-anchor="middle" fill="var(--ink)">SQLite WAL</text>
-            <text x="588" y="76" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">merchant.yaml</text>
-            <path d="M664 56h34" stroke="#10b981" stroke-width="2.5"/>
-            <polygon points="698,51 708,56 698,61" fill="#10b981"/>
-            <rect x="710" y="18" width="162" height="76" rx="10" fill="var(--card-solid)" stroke="var(--line-strong)" stroke-width="1.5"/>
-            <text x="791" y="49" text-anchor="middle" fill="var(--ink)">Litestream + SMS</text>
-            <text x="791" y="69" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)">Continuous backup</text>
-          </g>
-        </svg>
+      <div class="c-toolbar">
+        <div class="o-cluster">
+          <span class="c-eyebrow">Toolbar</span>
+          <span class="c-tag c-tag-accent">Active</span>
+        </div>
+        <div class="o-cluster">
+          <button type="button" class="c-btn c-btn-sm">Secondary</button>
+          <button type="button" class="c-btn c-btn-accent c-btn-sm">Primary Action</button>
+        </div>
       </div>
-      <p class="u-muted u-fs-sm">
-        Instead of dumping thousands of businesses into one shared database, each shop gets its own isolated runtime container, database file, and dedicated messaging line. If you ever leave, you take your entire customer list with you.
-      </p>
-    </div>
-  </section>
+    </section>
 
-  <section class="o-section-tight" id="pricing">
-    <div class="o-container o-stack">
+    <section id="buttons" class="c-card sg-section o-stack">
+      <div class="o-between" style="flex-wrap:wrap;gap:8px;">
+        <h2>3. Buttons &amp; Explicit FSM States</h2>
+        <span class="c-tag">dist/components/buttons.css</span>
+      </div>
+      <div class="o-cluster">
+        <button type="button" class="c-btn">Default</button>
+        <button type="button" class="c-btn c-btn-accent">Accent</button>
+        <button type="button" class="c-btn c-btn-green">Green</button>
+        <button type="button" class="c-btn c-btn-amber">Amber</button>
+        <button type="button" class="c-btn c-btn-danger">Danger</button>
+        <button type="button" class="c-btn c-btn-ghost">Ghost</button>
+        <button type="button" class="c-btn c-btn-sm">Small</button>
+        <button type="button" class="c-btn" disabled>Disabled</button>
+      </div>
+      <div class="c-well o-between" style="flex-wrap:wrap;gap:10px;">
+        <div>
+          <strong>Explicit <code>data-state</code> FSM Demo</strong>
+          <div class="u-fs-xs u-muted">Current state: <code id="fsmLabel">idle</code></div>
+        </div>
+        <button type="button" class="c-btn c-btn-accent" id="fsmBtn" data-state="idle">Cycle FSM State</button>
+      </div>
+      <div class="c-card-operator">
+        <button type="button" class="c-btn c-btn-green c-btn-lg">
+          <span>Primary Touch Action (<code>.c-btn-lg</code>)</span>
+          <span class="u-fs-xs" style="opacity:0.8;">High-visibility 64px target</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="beacons" class="c-card sg-section o-stack">
+      <div class="o-between" style="flex-wrap:wrap;gap:8px;">
+        <h2>4. LED Jewel Beacons &amp; Tags</h2>
+        <span class="c-tag">beacons.css · tags.css</span>
+      </div>
+      <div class="o-cluster">
+        <span class="c-beacon"><span class="c-led-socket"><span class="c-led-jewel c-led-ok"></span></span><span>(●) Healthy</span></span>
+        <span class="c-beacon"><span class="c-led-socket"><span class="c-led-jewel c-led-warn"></span></span><span>(!) Warning</span></span>
+        <span class="c-beacon"><span class="c-led-socket"><span class="c-led-jewel c-led-info"></span></span><span>(i) Syncing</span></span>
+        <span class="c-beacon"><span class="c-led-socket"><span class="c-led-jewel c-led-danger"></span></span><span>(×) Offline</span></span>
+        <span class="c-beacon"><span class="c-led-socket"><span class="c-led-jewel c-led-idle"></span></span><span>(○) Standby</span></span>
+      </div>
+      <div class="o-cluster">
+        <span class="c-tag">Default</span>
+        <span class="c-tag c-tag-accent">Accent</span>
+        <span class="c-tag c-tag-ok">OK / Active</span>
+        <span class="c-tag c-tag-warn">Warning</span>
+        <span class="c-tag c-tag-err">Error</span>
+      </div>
+    </section>
+
+    <section id="forms" class="c-card sg-section o-stack">
+      <div class="o-between" style="flex-wrap:wrap;gap:8px;">
+        <h2>5. Forms, Switch, Segmented Control &amp; Chips</h2>
+        <span class="c-tag">forms.css · switch.css · segmented.css · chips.css</span>
+      </div>
+      <div class="o-grid-2-md" style="display:grid;gap:var(--sp-4);">
+        <div class="o-stack-sm">
+          <div class="c-field">
+            <label class="c-label" for="sgEmail">Email Address (<code>.c-input</code>)</label>
+            <input class="c-input" id="sgEmail" type="email" placeholder="developer@example.com">
+            <span class="c-hint">Recessed well shadow with accent focus ring.</span>
+          </div>
+          <div class="c-field">
+            <label class="c-label" for="sgErr">Validation Error (<code>data-state="error"</code>)</label>
+            <input class="c-input" id="sgErr" data-state="error" value="invalid-value">
+            <span class="c-hint-err">Please enter a valid email address.</span>
+          </div>
+          <div class="c-field">
+            <label class="c-label" for="sgOk">Validated (<code>data-state="success"</code>)</label>
+            <input class="c-input" id="sgOk" data-state="success" value="alex@example.com">
+          </div>
+        </div>
+        <div class="o-stack-sm">
+          <div class="c-well o-between">
+            <span class="u-strong" style="font-size:13.5px;">Sliding Toggle (<code>.c-switch</code>)</span>
+            <label class="c-switch">
+              <input type="checkbox" class="c-switch-input" checked>
+              <span class="c-switch-track"><span class="c-switch-knob"></span></span>
+            </label>
+          </div>
+          <div class="o-cluster" id="sgChips">
+            <button type="button" class="c-chip is-active" aria-pressed="true">All</button>
+            <button type="button" class="c-chip" aria-pressed="false">Active</button>
+            <button type="button" class="c-chip" aria-pressed="false">Archived</button>
+          </div>
+          <div class="c-seg" id="sgDemoSeg" role="group" aria-label="Timeframe">
+            <button type="button" class="c-seg-btn is-active" aria-pressed="true">Daily</button>
+            <button type="button" class="c-seg-btn" aria-pressed="false">Weekly</button>
+            <button type="button" class="c-seg-btn" aria-pressed="false">Monthly</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="feedback" class="c-card sg-section o-stack">
+      <div class="o-between" style="flex-wrap:wrap;gap:8px;">
+        <h2>6. Progress Troughs, Alerts &amp; Toast</h2>
+        <span class="c-tag">progress.css · alerts.css · toast.css</span>
+      </div>
       <div class="o-stack-sm">
-        <span class="c-eyebrow">Simple Pricing (CAD)</span>
-        <h2>Two clear tiers. Zero hidden commissions.</h2>
+        <div class="c-trough"><div class="c-trough-fill" style="width:72%;"></div></div>
+        <div class="c-trough"><div class="c-trough-fill c-trough-fill-amber" style="width:45%;"></div></div>
+        <div class="c-trough"><div class="c-trough-fill c-trough-fill-accent" style="width:88%;"></div></div>
+      </div>
+      <div class="o-grid-3-md" style="display:grid;gap:var(--sp-3);">
+        <div class="c-alert c-alert-ok"><span><strong>Success:</strong> Changes saved cleanly.</span></div>
+        <div class="c-alert c-alert-warn"><span><strong>Warning:</strong> Session expires in 10 minutes.</span></div>
+        <div class="c-alert c-alert-err"><span><strong>Error:</strong> Unable to reach endpoint.</span></div>
+      </div>
+      <div class="o-cluster">
+        <button type="button" class="c-btn c-btn-accent c-btn-sm" id="sgToastBtn">Trigger Toast</button>
+      </div>
+    </section>
+
+    <section id="data" class="c-card sg-section o-stack">
+      <div class="o-between" style="flex-wrap:wrap;gap:8px;">
+        <h2>7. Data Display: KPIs, Key-Value, Empty State &amp; Table</h2>
+        <span class="c-tag">kpi.css · keyvalue.css · empty-state.css · table.css</span>
+      </div>
+      <div class="o-grid-3">
+        <div class="c-well">
+          <div class="c-eyebrow">Throughput</div>
+          <div class="c-kpi-val">99.98%</div>
+          <div class="c-kpi-delta" style="color:var(--ok-ink);">+0.12%</div>
+        </div>
+        <div class="c-stat-box">
+          <div class="c-stat-val">20</div>
+          <div class="u-fs-xs u-muted">Components</div>
+        </div>
+        <div class="c-stat-box">
+          <div class="c-stat-val">0 KB</div>
+          <div class="u-fs-xs u-muted">Runtime Deps</div>
+        </div>
+      </div>
+      <div class="o-grid-2-md" style="display:grid;gap:var(--sp-4);">
+        <div class="c-well">
+          <div class="c-kv-row"><span class="c-kv-key">architecture</span><span class="c-kv-val">ITCSS 7-1</span></div>
+          <div class="c-kv-row"><span class="c-kv-key">compiler</span><span class="c-kv-val">Dart Sass</span></div>
+          <div class="c-kv-row"><span class="c-kv-key">coupling</span><span class="c-kv-val">Zero cross-imports</span></div>
+        </div>
+        <div class="c-empty">
+          <div class="u-strong">No items selected</div>
+          <div class="u-fs-sm u-muted">Use <code>.c-empty</code> for clean zero-data states.</div>
+        </div>
       </div>
       <div class="c-table-wrap">
         <table class="c-table">
           <thead>
             <tr>
-              <th>Feature</th>
-              <th>Tier 1: Vendor Core</th>
-              <th>Tier 2: Custom API / POS Bridge</th>
+              <th>Layer</th>
+              <th>Entry Point</th>
+              <th>Purpose</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Monthly Base</strong></td>
-              <td class="u-num"><strong>$49 – $79 / mo</strong> · 1,000 SMS segments</td>
-              <td class="u-num"><strong>$79 – $99 / mo</strong> · 1,500 SMS segments</td>
+              <td><strong>Tokens</strong></td>
+              <td><code>dist/xyz-tokens.css</code></td>
+              <td>CSS custom properties for colors, radii, type, spacing, surfaces, and density</td>
             </tr>
             <tr>
-              <td><strong>Setup Fee</strong></td>
-              <td class="u-num">$0 (15–30 min curbside setup)</td>
-              <td class="u-num">$250 – $500 one-time webhook mapping</td>
+              <td><strong>Components</strong></td>
+              <td><code>dist/components/*.css</code></td>
+              <td>20 standalone UI primitives compiled independently for selective reuse</td>
             </tr>
             <tr>
-              <td><strong>POS / Bank Access</strong></td>
-              <td>None required</td>
-              <td>Scoped read-only OAuth / webhooks</td>
-            </tr>
-            <tr>
-              <td><strong>Included Core</strong></td>
-              <td><code>/live</code>, <code>/join</code>, <code>/deck</code>, <code>OPEN/86/FLASH</code>, QR kit, catering lead pings, GBP/schema sync</td>
-              <td>Everything in Core + silent 10th-visit loyalty, auto-<code>86</code> inventory sync, post-sale review asks</td>
+              <td><strong>Full Bundle</strong></td>
+              <td><code>dist/xyz-cupertino.min.css</code></td>
+              <td>Complete framework ready to drop into any HTML or template stack</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="o-cluster">
-        <button type="button" class="c-btn c-btn-accent" id="bottomLaunchBtn">Start 2-Step Pod Intake</button>
-        <a class="c-btn" href="components.html">Inspect SCSS Sample List →</a>
+    </section>
+
+    <section id="disclosure" class="c-card sg-section o-stack">
+      <div class="o-between" style="flex-wrap:wrap;gap:8px;">
+        <h2>8. Disclosure &amp; Modal Sheet</h2>
+        <span class="c-tag">disclosure.css · modal.css</span>
       </div>
-    </div>
-  </section>
+      <div class="c-faq c-well">
+        <details open>
+          <summary>Can I reuse a single component without the full bundle?</summary>
+          <p>Yes. Link <code>dist/xyz-tokens.css</code> alongside any file in <code>dist/components/</code>, or <code>@use</code> an individual partial directly in Sass.</p>
+        </details>
+        <details>
+          <summary>How do I switch between Apple App and macOS Catalina corners?</summary>
+          <p>Set <code>data-corners="app"</code> or <code>data-corners="catalina"</code> on <code>&lt;html&gt;</code> or any container element.</p>
+        </details>
+      </div>
+      <div class="o-cluster">
+        <button type="button" class="c-btn c-btn-sm" data-modal-open="sgModal">Open Modal Sheet</button>
+      </div>
+    </section>
+
+    <section id="layout" class="c-card sg-section o-stack">
+      <div class="o-between" style="flex-wrap:wrap;gap:8px;">
+        <h2>9. Layout Objects (OOCSS)</h2>
+        <span class="c-tag">dist/xyz-objects.css</span>
+      </div>
+      <div class="o-grid-3">
+        <div class="c-well u-center u-mono u-fs-xs">.o-grid-3 (1)</div>
+        <div class="c-well u-center u-mono u-fs-xs">.o-grid-3 (2)</div>
+        <div class="c-well u-center u-mono u-fs-xs">.o-grid-3 (3)</div>
+      </div>
+      <div class="o-grid-2">
+        <div class="c-well u-center u-mono u-fs-xs">.o-grid-2 (1)</div>
+        <div class="c-well u-center u-mono u-fs-xs">.o-grid-2 (2)</div>
+      </div>
+    </section>
+
+    <section id="themes" class="c-card sg-section o-stack">
+      <div class="o-between" style="flex-wrap:wrap;gap:8px;">
+        <h2>10. Accent Themes (<code>dist/themes/</code>)</h2>
+        <span class="c-tag">data-theme</span>
+      </div>
+      <div class="o-cluster" id="sgThemes"></div>
+      <p class="u-fs-sm u-muted">Each theme swaps only accent CSS custom properties—never duplicating component selectors.</p>
+    </section>
+  </div>
 </main>
 
 <footer class="c-footer">
   <div class="o-container o-between" style="flex-wrap:wrap;gap:12px;">
-    <div><strong>XYZ Labs</strong> · Designed without compromise. Built without bloat.</div>
+    <div><strong>xyzCupertinoUI</strong> · Portable, decoupled SCSS-to-CSS framework.</div>
     <div class="o-cluster" style="gap:14px;">
-      <a href="ecosystem.html" class="u-muted">Ecosystem</a>
-      <a href="components.html" class="u-muted">Sample List</a>
-      <span>Vancouver, BC</span>
+      <a href="index.html" class="u-muted">Components</a>
+      <a href="app-shell.html" class="u-muted">App Shell Starter</a>
     </div>
   </div>
 </footer>
 
-<div class="c-modal-backdrop" id="launchModal" hidden role="dialog" aria-modal="true" aria-labelledby="launchModalTitle">
-  <div class="c-card-operator c-modal-sheet o-stack">
+<div class="c-modal-backdrop" id="sgModal" hidden role="dialog" aria-modal="true" aria-labelledby="sgModalTitle">
+  <div class="c-card c-modal-sheet o-stack">
     <div class="o-between">
-      <div>
-        <div class="c-eyebrow" style="color:#34d399;">XYZ Signal · Pre-Flight Setup</div>
-        <h2 id="launchModalTitle" style="font-size:20px;margin-top:2px;">Launch a Sovereign Pod</h2>
-      </div>
-      <button type="button" class="c-btn c-btn-sm" id="closeLaunchModal" aria-label="Close modal">✕</button>
+      <h3 id="sgModalTitle">Modal Top Sheet</h3>
+      <button type="button" class="c-btn c-btn-sm" data-modal-close aria-label="Close modal">✕</button>
     </div>
-    <div class="c-trough"><div class="c-trough-fill" id="modalProg" style="width:50%;"></div></div>
-
-    <div id="modalStep1" class="o-stack">
-      <div class="c-field">
-        <label class="c-label" for="mTrade">Trade Preset</label>
-        <select class="c-input" id="mTrade">
-          <option value="bakery">Bakery</option>
-          <option value="food-truck">Food Truck</option>
-          <option value="cafe">Independent Cafe</option>
-          <option value="barber">Walk-In Barber</option>
-          <option value="gig-pro">Gig / Mobile Pro</option>
-        </select>
-      </div>
-      <div class="c-field">
-        <label class="c-label" for="mName">Business Name</label>
-        <input class="c-input" id="mName" value="Rise & Crumb Bakehouse" required>
-      </div>
-      <div class="o-grid-2">
-        <div class="c-field">
-          <label class="c-label" for="mHood">Neighborhood</label>
-          <input class="c-input" id="mHood" value="Mount Pleasant">
-        </div>
-        <div class="c-field">
-          <label class="c-label" for="mPhone">Control Phone</label>
-          <input class="c-input" id="mPhone" type="tel" value="+1 (604) 555-0142">
-        </div>
-      </div>
-      <div>
-        <div class="o-between" style="margin-bottom:6px;">
-          <span class="c-label">Accent Color</span>
-          <span class="c-tag c-tag-ok u-num" id="mWcagBadge">WCAG 5.0:1 · AA</span>
-        </div>
-        <div class="o-cluster" id="mSwatches"></div>
-      </div>
-      <button type="button" class="c-btn c-btn-accent" id="mNextBtn">Continue →</button>
-    </div>
-
-    <div id="modalStep2" class="o-stack" hidden>
-      <div class="o-grid-2">
-        <button type="button" class="c-btn c-btn-accent c-btn-sm" data-m-tier="vendor_core" style="min-height:54px;flex-direction:column;">
-          <span>Tier 1 Core</span><span class="u-fs-xs">$49–$79/mo</span>
-        </button>
-        <button type="button" class="c-btn c-btn-sm" data-m-tier="pos_bridge" style="min-height:54px;flex-direction:column;">
-          <span>Tier 2 POS</span><span class="u-fs-xs">$79–$99/mo</span>
-        </button>
-      </div>
-      <div class="c-well o-between">
-        <div>
-          <strong style="font-size:13px;">Opt in to XYZ Pulse</strong>
-          <div class="u-fs-xs u-muted">Live pin once pocket density unlocks</div>
-        </div>
-        <label class="c-switch">
-          <input type="checkbox" class="c-switch-input" id="mPulseOpt" checked>
-          <span class="c-switch-track"><span class="c-switch-knob"></span></span>
-        </label>
-      </div>
-      <details class="c-well">
-        <summary style="font-size:12px;font-weight:700;cursor:pointer;">Inspect generated merchant.yaml &amp; Docker Compose</summary>
-        <pre id="mYamlOut" style="margin-top:8px;"></pre>
-      </details>
-      <div class="o-grid-2">
-        <button type="button" class="c-btn" id="mBackBtn">← Back</button>
-        <button type="button" class="c-btn c-btn-green" id="mBuildBtn">Generate Pod Spec</button>
-      </div>
-    </div>
-
-    <div id="modalDone" class="o-stack" style="text-align:center;" hidden>
-      <div class="c-wax-seal" id="mSeal" style="margin:6px auto;"></div>
-      <h3>Pod Blueprint Sealed</h3>
-      <p class="u-fs-sm u-muted" id="mDoneText" style="margin-inline:auto;"></p>
-      <div class="o-grid-2">
-        <a href="ecosystem.html" class="c-btn c-btn-accent">Open Ecosystem</a>
-        <button type="button" class="c-btn" id="mResetBtn">Close</button>
-      </div>
-    </div>
+    <p class="u-fs-sm u-muted">Centered sheet with frosted backdrop, Escape-key close, and backdrop dismissal—zero external dependencies.</p>
+    <button type="button" class="c-btn c-btn-accent" data-modal-close>Done</button>
   </div>
 </div>
 
-<script src="js/xyz-ui.js"></script>
+<script src="js/xyz-cupertino.js"></script>
 <script>
 (function () {
-  const UI = window.XYZUI;
-  let heroIs86 = false, heroUndoTimer = null, heroUndoLeft = 5, heroPending = null;
-  const hBeacon = document.getElementById('heroBeacon');
-  const hHead = document.getElementById('heroHeadline');
-  const hSub = document.getElementById('heroSub');
-  const hUndo = document.getElementById('heroUndoSlot');
-  const hUndoLbl = document.getElementById('heroUndoLabel');
-  const hUndoBar = document.getElementById('heroUndoBar');
+  const UI = window.XYZCupertino;
 
-  function startHeroUndo(label, beacon, headline) {
-    clearInterval(heroUndoTimer);
-    heroPending = { beacon, headline };
-    heroUndoLeft = 5;
-    hUndo.hidden = false;
-    hUndoLbl.textContent = label + ' in 5s…';
-    hUndoBar.style.width = '100%';
+  const states = ['idle', 'validating', 'submitting', 'success', 'error'];
+  let sIdx = 0;
+  document.getElementById('fsmBtn').addEventListener('click', function () {
+    sIdx = (sIdx + 1) % states.length;
+    const st = states[sIdx];
+    this.dataset.state = st;
+    document.getElementById('fsmLabel').textContent = st;
     UI.clickSound(520);
-    heroUndoTimer = setInterval(() => {
-      heroUndoLeft -= 1;
-      if (heroUndoLeft <= 0) {
-        clearInterval(heroUndoTimer);
-        hUndo.hidden = true;
-        hBeacon.innerHTML = UI.beaconHTML(heroPending.beacon);
-        hHead.textContent = heroPending.headline;
-        UI.toast('Committed: ' + UI.BEACONS[heroPending.beacon].text);
-        heroPending = null;
-      } else {
-        hUndoLbl.textContent = label + ' in ' + heroUndoLeft + 's…';
-        hUndoBar.style.width = (heroUndoLeft * 20) + '%';
-      }
-    }, 1000);
-  }
-
-  document.getElementById('heroOpenBtn').onclick = () => startHeroUndo('Opening pod', 'GREEN_OPEN', 'Rise & Crumb · Open & serving until 4 PM');
-  document.getElementById('heroFlashBtn').onclick = () => startHeroUndo('Sending Flash', 'AMBER_FLASH', 'Rise & Crumb · Warm sourdough out now');
-  document.getElementById('heroUndoCancel').onclick = () => {
-    clearInterval(heroUndoTimer); hUndo.hidden = true; heroPending = null;
-    UI.clickSound(340); UI.toast('Cancelled — 0 SMS sent');
-  };
-  document.getElementById('hero86Btn').onclick = () => {
-    heroIs86 = !heroIs86; UI.clickSound(460);
-    hSub.textContent = heroIs86
-      ? 'Country Sourdough: SOLD OUT (86) · Synced to /live'
-      : 'Country Sourdough: 6 left · JSON-LD synced';
-    UI.toast(heroIs86 ? 'Marked 86 across /live' : 'Restocked on /live');
-  };
-
-  const modal = document.getElementById('launchModal');
-  const s1 = document.getElementById('modalStep1');
-  const s2 = document.getElementById('modalStep2');
-  const sDone = document.getElementById('modalDone');
-  const prog = document.getElementById('modalProg');
-  const mTrade = document.getElementById('mTrade');
-  const mName = document.getElementById('mName');
-  const mHood = document.getElementById('mHood');
-  const mPhone = document.getElementById('mPhone');
-  const mSwatches = document.getElementById('mSwatches');
-  const mBadge = document.getElementById('mWcagBadge');
-  const mYaml = document.getElementById('mYamlOut');
-  let mTier = 'vendor_core', mHex = '#b45309';
-
-  const SW = ['#b45309', '#c2410c', '#0f766e', '#1d4ed8', '#0e7490', '#6d28d9'];
-  function renderSwatches() {
-    mSwatches.innerHTML = SW.map(h =>
-      '<button type="button" class="c-swatch ' + (mHex === h ? 'is-active' : '') + '" style="background:' + h + ';" data-hex="' + h + '" aria-label="Color ' + h + '"></button>'
-    ).join('');
-    const info = UI.applyAccent(mHex);
-    mBadge.textContent = 'WCAG ' + info.ratio.toFixed(1) + ':1 · ' + info.grade;
-  }
-  function updateYaml() {
-    const slug = (mName.value || 'shop').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    mYaml.textContent = [
-      '# merchant.yaml',
-      'pod:',
-      '  slug: "' + slug + '"',
-      '  trade_dialect: "' + mTrade.value + '"',
-      '  tier: "' + mTier + '"',
-      'branding:',
-      '  display_name: "' + mName.value + '"',
-      '  neighborhood: "' + mHood.value + '"',
-      '  accent_hex: "' + mHex + '"',
-      'boundaries:',
-      '  owner_control_phones: ["' + mPhone.value + '"]',
-      'city_hub:',
-      '  explicit_opt_in: ' + document.getElementById('mPulseOpt').checked,
-      '',
-      '# docker-compose.yml (1 vCPU, 512MB-1GB RAM)',
-      'services:',
-      '  pod-' + slug + ':',
-      '    image: ghcr.io/xyzlabs/signal-pod:v3',
-      '    mem_limit: 512m',
-      '    volumes:',
-      '      - ./data:/var/lib/xyzlabs',
-      '      - ./merchant.yaml:/etc/xyzlabs/merchant.yaml:ro'
-    ].join('\n');
-  }
-
-  function openModal() {
-    s1.hidden = false; s2.hidden = true; sDone.hidden = true; prog.style.width = '50%';
-    modal.hidden = false; renderSwatches(); UI.clickSound(580);
-  }
-  ['openLaunchModal', 'heroLaunchBtn', 'bottomLaunchBtn'].forEach(id => {
-    document.getElementById(id).onclick = openModal;
   });
-  document.getElementById('closeLaunchModal').onclick = () => { modal.hidden = true; };
-  document.getElementById('mResetBtn').onclick = () => { modal.hidden = true; };
-  mSwatches.onclick = e => {
-    const b = e.target.closest('[data-hex]');
-    if (!b) return;
-    mHex = b.dataset.hex; UI.clickSound(500); renderSwatches(); updateYaml();
-  };
-  mTrade.onchange = () => {
-    const p = UI.PRESETS[mTrade.value];
-    if (p) { mName.value = p.name; mHood.value = p.hood; mHex = p.accent; renderSwatches(); updateYaml(); }
-  };
-  document.getElementById('mNextBtn').onclick = () => {
-    s1.hidden = true; s2.hidden = false; prog.style.width = '100%'; updateYaml(); UI.clickSound(560);
-  };
-  document.getElementById('mBackBtn').onclick = () => {
-    s2.hidden = true; s1.hidden = false; prog.style.width = '50%'; UI.clickSound(420);
-  };
-  document.querySelectorAll('[data-m-tier]').forEach(btn => {
-    btn.onclick = () => {
-      mTier = btn.dataset.mTier;
-      document.querySelectorAll('[data-m-tier]').forEach(x => x.classList.toggle('c-btn-accent', x === btn));
-      updateYaml(); UI.clickSound(500);
-    };
+
+  document.getElementById('sgToastBtn').addEventListener('click', function () {
+    UI.clickSound(620);
+    UI.toast('xyzCupertinoUI toast notification');
   });
-  document.getElementById('mPulseOpt').onchange = updateYaml;
-  document.getElementById('mBuildBtn').onclick = () => {
-    s2.hidden = true; sDone.hidden = false;
-    document.getElementById('mSeal').innerHTML = UI.waxSealSVG(64);
-    document.getElementById('mDoneText').textContent = mName.value + ' is configured on ' + (mTier === 'pos_bridge' ? 'Tier 2 POS Bridge' : 'Tier 1 Vendor Core') + ' (isolated Docker pod ready for deploy_pod.yml).';
-    UI.clickSound(720);
-  };
+
+  document.getElementById('sgChips').addEventListener('click', function (e) {
+    const chip = e.target.closest('.c-chip');
+    if (!chip) return;
+    this.querySelectorAll('.c-chip').forEach(el => {
+      const on = el === chip;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    UI.clickSound(480);
+  });
+
+  document.getElementById('sgDemoSeg').addEventListener('click', function (e) {
+    const btn = e.target.closest('.c-seg-btn');
+    if (!btn) return;
+    this.querySelectorAll('.c-seg-btn').forEach(el => {
+      const on = el === btn;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    UI.clickSound(500);
+  });
+
+  function updateWcagFromTheme(themeName) {
+    const preset = UI.THEMES[themeName] || UI.THEMES.blue;
+    const ratio = Math.max(UI.contrastRatio(preset.hex, '#ffffff'), UI.contrastRatio(preset.hex, '#0b0d10'));
+    const grade = ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : 'LOW';
+    document.getElementById('sgWcag').textContent = 'WCAG ' + ratio.toFixed(1) + ':1 · ' + grade;
+  }
+
+  const themesEl = document.getElementById('sgThemes');
+  Object.entries(UI.THEMES).forEach(([key, preset]) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'c-btn c-btn-sm';
+    btn.dataset.setTheme = key;
+    const dot = document.createElement('span');
+    dot.style.cssText = 'width:12px;height:12px;border-radius:50%;display:inline-block;background:' + preset.hex + ';';
+    btn.appendChild(dot);
+    btn.appendChild(document.createTextNode(preset.label));
+    themesEl.appendChild(btn);
+  });
+  UI.syncPreferenceControls();
+  updateWcagFromTheme(document.documentElement.getAttribute('data-theme'));
+
+  document.documentElement.addEventListener('xyz:preference', function (e) {
+    if (e.detail.key === 'theme') {
+      updateWcagFromTheme(e.detail.value);
+      UI.toast('Theme: ' + e.detail.value);
+    }
+  });
+
+  document.getElementById('copyTokensBtn').addEventListener('click', function () {
+    const cs = getComputedStyle(document.documentElement);
+    const lines = ['--r-card', '--r-tile', '--r-btn', '--bg', '--well-bg', '--ink', '--muted', '--accent', '--accent-ink']
+      .map(k => '  ' + k + ': ' + cs.getPropertyValue(k).trim() + ';').join('\n');
+    const txt = ':root {\n' + lines + '\n}';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(txt)
+        .then(() => UI.toast('Copied :root tokens!'))
+        .catch(() => UI.toast('Tokens available in dist/xyz-tokens.css'));
+    } else {
+      UI.toast('Tokens available in dist/xyz-tokens.css');
+    }
+  });
 })();
 </script>
 </body>

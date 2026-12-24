@@ -15,8 +15,8 @@ $space-scale: (
   "fluid-lg": clamp(2rem, 1.2rem + 3vw, 4.25rem)
 ) !default;
 
-$tap-public: 46px !default;
-$tap-deck: 68px !default;
+$tap-default: 44px !default;
+$tap-large: 64px !default;
 $container-max: 1120px !default;
 $container-split: 960px !default;
-$container-pod: 480px !default;
+$container-sm: 480px !default;

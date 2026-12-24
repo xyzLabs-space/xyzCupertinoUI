@@ -1,0 +1,113 @@
+.c-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap-min, 44px);
+  padding: 10px 16px;
+  border-radius: var(--r-btn, 10px);
+  border: var(--border-w, 1px) solid var(--line, rgba(17, 18, 20, 0.13));
+  background: var(--btn-bg, linear-gradient(180deg, #ffffff 0%, #eaeae5 100%));
+  color: var(--ink, #111214);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow, 0 3px 0 rgba(0, 0, 0, 0.14), 0 4px 10px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95));
+  transition: transform 90ms ease, box-shadow 90ms ease, opacity 120ms ease;
+}
+
+.c-btn:hover {
+  filter: brightness(1.03);
+}
+
+.c-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2), inset 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.c-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.c-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.c-btn-accent {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent, #1d4ed8) 88%, #ffffff 12%) 0%, var(--accent, #1d4ed8) 100%);
+  color: var(--accent-ink, #ffffff);
+  border-color: var(--accent-dark, #153a9e);
+  box-shadow: 0 3px 0 var(--accent-dark, #153a9e), 0 6px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.c-btn-green {
+  background: linear-gradient(180deg, #1ac98e 0%, #0ea371 100%);
+  color: #042116;
+  border-color: #07744f;
+  box-shadow: 0 3px 0 #065f42, 0 6px 14px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.c-btn-amber {
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+  color: #1f1202;
+  border-color: #92400e;
+  box-shadow: 0 3px 0 #78350f, 0 6px 14px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.c-btn-danger {
+  background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+  color: #ffffff;
+  border-color: #9f1239;
+  box-shadow: 0 3px 0 #881337, inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.c-btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  border-color: var(--line, rgba(17, 18, 20, 0.13));
+}
+
+.c-btn-sm {
+  min-height: 36px;
+  padding: 6px 11px;
+  font-size: 12.5px;
+}
+
+.c-btn-lg,
+.c-btn-deck {
+  min-height: var(--tap-lg, 64px);
+  width: 100%;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 15px;
+}
+
+/* Explicit FSM button states (Law 2: no overlapping booleans) */
+.c-btn[data-state=validating],
+.c-btn[data-state=submitting] {
+  opacity: 0.78;
+  cursor: progress;
+}
+
+.c-btn[data-state=success] {
+  background: linear-gradient(180deg, #1ac98e 0%, #0ea371 100%);
+  color: #042116;
+  border-color: #07744f;
+}
+
+.c-btn[data-state=error] {
+  background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+  color: #ffffff;
+  border-color: #9f1239;
+}
+
+[data-relief=crisp] .c-btn {
+  box-shadow: none;
+  border-width: 2px;
+}
