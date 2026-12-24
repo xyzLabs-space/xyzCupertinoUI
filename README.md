@@ -148,8 +148,3 @@ python3 scripts/check-laws.py
 # Compile full bundle, modular layers, 20 standalone components, and 8 themes
 bash scripts/build.sh
 
-# Optional: using just
-just check
-just build
-just serve
-```
